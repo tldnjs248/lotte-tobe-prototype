@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='3351fcaa4d';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='85ebe060aa';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -3266,7 +3266,7 @@ function aiParse(q){const s=String(q||'').replace(/\s+/g,' ').trim();if(s.length
   if(!th)th=THEATERS.find(n=>n.length>=2&&s.includes(n.replace(/\(.*\)/,'')))||null;
   let n=null;const nm=s.match(/(\d)\s*(명|인)/);if(nm)n=+nm[1];else if(/둘이|커플|데이트|연인|친구|생일|기념일/.test(s))n=2;else if(/가족|아이랑|아이와|부모님/.test(s))n=4;else if(/혼자|혼영/.test(s))n=1;
   const PR=[[/생일|기념일|프러포즈|데이트|커플|연인/,['CHARLOTTE','SPLEX'],'기념일'],[/가족|아이랑|아이와|부모님/,['cineFamily','SPLEX'],'가족'],[/액션|짜릿|4D|체험|몸으로/,['MX4D','광음시네마'],'체험'],
-    [/사운드|소리|음악|콘서트|공연|음향/,['광음시네마','SPLEX'],'사운드'],[/큰 ?화면|크게|웅장|압도|몰입|아이맥스|IMAX/i,['SPLEX'],'큰 화면'],[/편하게|편한|누워|리클|조용/,['CHARLOTTE','리클라이너','수퍼LED'],'편한 좌석'],[/특별|스페셜|색다른|평소와 다른/,['SPLEX','CHARLOTTE','MX4D'],'특별한 관람']];
+    [/사운드|소리|음악|콘서트|공연|음향/,['광음시네마','SPLEX'],'사운드'],[/큰 ?화면|크게|웅장|압도|몰입|아이맥스|IMAX/i,['SPLEX'],'큰 화면'],[/편하게|편한|누워|리클|조용/,['리클라이너','수퍼LED','CHARLOTTE'],'편한 좌석'],[/특별|스페셜|색다른|평소와 다른/,['SPLEX','CHARLOTTE','MX4D'],'특별한 관람']];
   const pref=[],pLb=[];PR.forEach(([r,k,lb])=>{if(r.test(s)){k.forEach(x=>!pref.includes(x)&&pref.push(x));pLb.push(lb)}});
   const mv=Object.keys(D.movies).find(t=>{const a=t.split(/[:\s(]/)[0];return a.length>=2&&s.includes(a)})||null;
   const facets=[days,from,th,n,mv].filter(x=>x!=null).length+(pref.length?1:0);if(facets<2)return null;
