@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='7fb5702612';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='7ae621cceb';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1513,8 +1513,8 @@ button.c{padding:0;background:none;cursor:pointer}
 .spx-mi i{display:block;width:126px;height:64px;border-radius:4px;background:#222 center/cover no-repeat}
 .spx-mi p{margin-top:6px!important;font:500 13.5px/19px var(--kr);color:#242424;letter-spacing:-.3px}
 .spx-mi span{display:block;font:400 12px/17px var(--kr);color:#3D3D3D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
-.spx-sum{display:flex;align-items:center;gap:10px;width:calc(100% - 40px);height:56px;margin:12px 20px 14px;padding:0 8px 0 8px;background:#F5F5F5;border-radius:4px;text-align:left}
-.spx-sum i{flex:none;width:56px;height:40px;border-radius:3px;background:#222 center/cover no-repeat}
+.spx-sum{display:flex;align-items:center;gap:10px;width:calc(100% - 40px);height:66px;margin:12px 20px 14px;padding:0 8px;background:#F5F5F5;border-radius:4px;text-align:left}
+.spx-sum i{flex:none;width:96px;height:50px;border-radius:3px;background:#222 center/cover no-repeat}
 .spx-sum span{flex:1;min-width:0;font:400 13.5px/19px var(--kr);color:#242424;letter-spacing:-.3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spx-sum em{flex:none;display:flex;align-items:center;font:400 12px var(--kr);font-style:normal;color:#242424;text-decoration:underline;text-underline-offset:3px}
 .spx-cnt{margin:0;padding:6px 20px 0;font:400 12px/17px var(--kr);color:#999}
@@ -4146,14 +4146,22 @@ function spxAvail(){const f=BK.slots.filter(Boolean),ths=BK.cmp&&f.length>1?f:(c
   // 영화관을 바꾸면 고른 관은 '전체'로. 고른 관을 지금 예매할 수 없으면(날짜 · 영화를 바꿈) 칩이 사라지므로 '전체'로
   const th=curTheater();if(spxLastTh!==undefined&&th!==spxLastTh)BK.spk=null;spxLastTh=th;
   if(BK.filter==='special'&&BK.spk&&!spxAvail().includes(BK.spk))BK.spk=null;
-  const r=_rb.apply(this,arguments);try{spxSheet()}catch(e){console.warn('spxSheet',e)}return r}}
+  if(spxWantCmp&&BK.slots.filter(Boolean).length>1){BK.cmp=true;spxWantCmp=false}else if(spxWantCmp&&!BK.panel)spxWantCmp=false;
+  const r=_rb.apply(this,arguments);try{spxCmpBtn()}catch(e){console.warn('spxCmpBtn',e)}try{spxSheet()}catch(e){console.warn('spxSheet',e)}return r}}
+// 영화관 비교하기: 링크처럼 영화관이 하나여도 늘 보임 → 누르면 빈 칸에 영화관 고르기, 고르면 바로 나란히 보기
+let spxWantCmp=false;
+function spxCmpBtn(){if(BK.tab!=='theater'||sheet.querySelector('.cmpbar'))return;const sl=sheet.querySelector('.slots');if(!sl)return;
+  const sp=sl.nextElementSibling;if(sp&&sp.tagName==='DIV'&&sp.getAttribute('style')==='height:11px')sp.remove();
+  sl.insertAdjacentHTML('afterend','<div class="cmpbar"><span></span><button data-spxcmp>영화관 비교하기</button></div>')}
+document.addEventListener('click',e=>{const b=e.target.closest('#sheet [data-spxcmp]');if(!b)return;e.stopPropagation();const i=BK.slots.findIndex(x=>!x);if(i<0)return;
+  spxWantCmp=true;BK.picking=i;BK.panel='th';BK.region=null;renderBK()},true);
 function spxSheet(){if(BK.filter!=='special')return;const w=sheet.querySelector('.spkw'),stk=sheet.querySelector('.sticky');if(!w||!stk)return;
   const ib=w.querySelector('.spkib');if(ib)ib.remove();
   const keys=spxAvail(),kr=w.querySelector('.spkr');
   kr.innerHTML=[['','전체'],...keys.map(k=>[k,SPK[k].lb])].map(([k,l])=>`<button data-spk="${k}" class="${(BK.spk||'')===k?'on':''}">${esc(l)}</button>`).join('');
   const on=kr.querySelector('.on');if(on)kr.scrollLeft=Math.max(0,on.offsetLeft-kr.offsetLeft-150);
   let h='';
-  if(!BK.spk){if(keys.length)h=`<div class="spx-mh"><h4>이 영화관에서 볼 수 있는 스페셜관</h4><span>누르면 관 설명</span></div>
+  if(!BK.spk){if(keys.length)h=`<div class="spx-mh"><h4>${BK.cmp&&BK.slots.filter(Boolean).length>1?'비교 중인 영화관에서':'이 영화관에서'} 볼 수 있는 스페셜관</h4><span>누르면 관 설명</span></div>
     <div class="spx-ms">${keys.map(k=>`<button class="spx-mi" data-spxhall="${esc(k)}"><i style="background-image:url(${spnTile(k)})"></i><p>${esc(aiSpNm(k))}</p><span>${esc((SPN[k]||{}).feel||'')}</span></button>`).join('')}</div>`}
   else if(SPN[BK.spk])h=`<button class="spx-sum" data-spxhall="${esc(BK.spk)}"><i style="background-image:url(${spnTile(BK.spk)})"></i><span>${esc(SPN[BK.spk].sum)}</span><em>자세히 ${spIc('right','width:13px;height:13px')}</em></button>`;
   if(h)stk.insertAdjacentHTML('afterend',`<div class="spx-blk">${h}</div>`);
