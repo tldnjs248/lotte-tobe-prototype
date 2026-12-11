@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='de0c29d219';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='7fb5702612';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1513,8 +1513,9 @@ button.c{padding:0;background:none;cursor:pointer}
 .spx-mi i{display:block;width:126px;height:64px;border-radius:4px;background:#222 center/cover no-repeat}
 .spx-mi p{margin-top:6px!important;font:500 13.5px/19px var(--kr);color:#242424;letter-spacing:-.3px}
 .spx-mi span{display:block;font:400 12px/17px var(--kr);color:#3D3D3D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
-.spx-sum{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 40px);height:40px;margin:12px 20px 14px;padding:0 6px 0 12px;background:#F5F5F5;border-radius:4px;text-align:left}
-.spx-sum span{font:400 13.5px/20px var(--kr);color:#242424;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spx-sum{display:flex;align-items:center;gap:10px;width:calc(100% - 40px);height:56px;margin:12px 20px 14px;padding:0 8px 0 8px;background:#F5F5F5;border-radius:4px;text-align:left}
+.spx-sum i{flex:none;width:56px;height:40px;border-radius:3px;background:#222 center/cover no-repeat}
+.spx-sum span{flex:1;min-width:0;font:400 13.5px/19px var(--kr);color:#242424;letter-spacing:-.3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spx-sum em{flex:none;display:flex;align-items:center;font:400 12px var(--kr);font-style:normal;color:#242424;text-decoration:underline;text-underline-offset:3px}
 .spx-cnt{margin:0;padding:6px 20px 0;font:400 12px/17px var(--kr);color:#999}
 
@@ -1525,7 +1526,7 @@ button.c{padding:0;background:none;cursor:pointer}
 .spr p,.spr h3,.spr h4{margin:0}
 .spr>.fx:first-child{margin-top:14px}
 .spr .fx h4,.spr .air-sec h4,.spr-sec h4{margin:0 0 12px;font:500 16px/22px var(--kr);letter-spacing:-.3px;color:#fff}
-.spr .air-sec{margin-top:28px}
+.spr .air-sec{margin-top:40px}
 .spr-top{display:flex;gap:12px;align-items:flex-end;margin-top:24px}
 .spr-top img{width:64px;height:92px;border-radius:3px;object-fit:cover;flex:none;background:#222}
 .spr-top.nopo{align-items:flex-start}
@@ -1534,7 +1535,7 @@ button.c{padding:0;background:none;cursor:pointer}
 .spr-bs{margin-top:2px!important;font:400 12px/17px var(--kr);color:#A8A8A8;letter-spacing:-.2px}
 .spr-fl{margin-top:2px!important;font:400 14px/21px var(--kr);color:#A8A8A8;letter-spacing:-.3px}
 .spr-one{margin-top:18px!important;font:400 15px/22px var(--kr);color:#fff;letter-spacing:-.3px}
-.spr-sec{margin-top:28px}
+.spr-sec{margin-top:40px}
 .spr-scn{display:flex;gap:12px;padding:12px 0;border-top:1px solid #1F2021}
 .spr-scn .im{width:112px;height:75px;border-radius:4px;background:#222 center/cover no-repeat;flex:none}
 .spr-scn p{font:400 12px/17px var(--kr);color:#8A8A8A}
@@ -1565,6 +1566,11 @@ button.c{padding:0;background:none;cursor:pointer}
 .spr-pad{display:block;height:120px}
 .spr-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:10px 20px 34px;background:#050708;border-top:1px solid #1F2021}
 .spr-go{width:100%;height:44px;border-radius:3px;background:#EA3F46;color:#fff;font:400 15px/1 var(--kr);letter-spacing:-.3px}
+
+/* 영화관 비교하기 버튼: 링크 프로토타입 모양(아이콘 없음 · 옅은 선) */
+.cmpbar button{height:28px;padding:0 12px;gap:0;border:1px solid #DDD;border-radius:999px;font:400 12.5px/1 var(--kr);color:#000}
+.cmpbar button svg{display:none}
+.cmpbar button.on{border-color:var(--red);color:var(--red)}
 </style>
 <aside class="side jmp">
 <button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
@@ -4149,7 +4155,7 @@ function spxSheet(){if(BK.filter!=='special')return;const w=sheet.querySelector(
   let h='';
   if(!BK.spk){if(keys.length)h=`<div class="spx-mh"><h4>이 영화관에서 볼 수 있는 스페셜관</h4><span>누르면 관 설명</span></div>
     <div class="spx-ms">${keys.map(k=>`<button class="spx-mi" data-spxhall="${esc(k)}"><i style="background-image:url(${spnTile(k)})"></i><p>${esc(aiSpNm(k))}</p><span>${esc((SPN[k]||{}).feel||'')}</span></button>`).join('')}</div>`}
-  else if(SPN[BK.spk])h=`<button class="spx-sum" data-spxhall="${esc(BK.spk)}"><span>${esc(SPN[BK.spk].sum)}</span><em>자세히 ${spIc('right','width:13px;height:13px')}</em></button>`;
+  else if(SPN[BK.spk])h=`<button class="spx-sum" data-spxhall="${esc(BK.spk)}"><i style="background-image:url(${spnTile(BK.spk)})"></i><span>${esc(SPN[BK.spk].sum)}</span><em>자세히 ${spIc('right','width:13px;height:13px')}</em></button>`;
   if(h)stk.insertAdjacentHTML('afterend',`<div class="spx-blk">${h}</div>`);
   // 관을 고르면 목록 아래에 회차 수
   if(BK.spk){const n=sheet.querySelectorAll('.bk-scroll .card').length;const last=[...sheet.querySelectorAll('.bk-scroll .mv')].pop();
@@ -4160,7 +4166,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sheet [data-spx
 spInfo=function(k){if(sheet.classList.contains('on')){BKY=sheet.querySelector('.bk-scroll').scrollTop;closeBooking();return spxHall(k,{sheet:true})}spxHall(k)};
 
 /* ---------- 그 밖의 AI 화면 입구 숨김(데이터는 그대로) ---------- */
-aiSugHTML=()=>'';aiParse=()=>null;   // 통합 검색: 상황 문장 제안 · AI 결과
+// 통합 검색의 상황 조건 제안 · AI 결과는 그대로 보임(2026-12-12 사용자)
 // 시연: 서울대입구 = 수퍼LED · 광음LED · 리클라이너 · 씨네패밀리 · 씨네커플 회차가 매일 있음(평촌은 리클라이너 관이 있어도 회차가 생기지 않음). 관이 가장 많이 보이는 날로
 const SPX_DEMO='서울대입구';
 function spxDemoSheet(){jumpReset();const th=SPX_DEMO;openBooking({tab:'theater',theater:th});Object.assign(BK,{slots:[th,null,null],active:0,filter:'special',spk:null,hour:null,cmp:false});spxLastTh=th;
