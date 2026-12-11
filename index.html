@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='3037bcfdd6';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='de0c29d219';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1448,95 +1448,123 @@ button.c{padding:0;background:none;cursor:pointer}
 .pv-main>.fx{padding:0 16px}
 .pv-main>.fx+.pv-view{margin-top:26px}
 
-/* 스페셜관 기능 합본(2026-12-12) — sp_new.js 짝. 디자인 시스템: 카드 r4 선만 · 빨간 면 버튼 화면당 1개 · 선택 = 빨간 글자 + 1px 선 */
-/* 홈 카드 */
-.spx-h .aih-h{padding:0 20px 12px}
-.spx-sub{margin:2px 0 0;font:400 13px/19px var(--kr);color:#9f9f9f;letter-spacing:-.3px}
-.spx-c .aip{height:176px}
-.spx-tag{position:absolute;left:10px;top:10px;z-index:2;height:22px;padding:0 7px;border-radius:3px;background:rgba(0,0,0,.55);color:#fff;font:500 11.5px/22px var(--kr);letter-spacing:-.2px}
+/* 스페셜관 기능 합본(2026-12-12 2차) — sp_new.js 짝. 기준: 시안 프로토타입(특별관프로토타입 v0.5) = 롯데시네마 디자인 시스템 v1.1
+   빨간 면 버튼 44(r3, 15) · 외곽선 버튼 38(r4, #CFCFCF, 14) · 칩 30(13.5) · 카드 r4 선만 · 선택 = 빨간 글자 + 1px 선
+   글자 색 위계: #000 제목 · #242424 값 · #3D3D3D 안내 · #999 캡션 · #B2B2B2 비활성 */
+
+/* 색 토큰을 디자인 시스템 실측값으로(팀 값과 ±2 차이) — 앱 전체 글자 · 선 색 위계를 한 벌로 */
+:root{--red:#EA3F46;--red-t:#EA3F46;--red-b:#EA3F46;--ink:#000;--ink2:#242424;--gray:#B2B2B2;--gray2:#999;--line:#DDD;--green:#4E7455;--chip-t:#333}
+.spx-ic{display:inline-block;flex:none;width:24px;height:24px}
+.spx-ic svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .spx-rt{width:17px;height:17px;flex:none;display:block}
-.spx-c .aic-w{min-height:40px}
-.spx-bt{display:flex;gap:6px;margin-top:12px}
-.spx-bt button{flex:1;height:40px;border:1px solid #ddd;border-radius:3px;background:#fff;color:#242424;font:400 14px/1 var(--kr);letter-spacing:-.3px}
+
+/* 홈 카드 */
+.spx-rh{padding:16px 20px 0}
+.spx-rh h3{margin:0;font:700 18px/24px var(--kr);letter-spacing:-.4px;color:#000}
+.spx-rh p{margin:3px 0 0;font:400 13px/19px var(--kr);color:#999;letter-spacing:-.3px}
+.spx-recs{gap:10px;padding:14px 20px 4px;scroll-padding-left:20px}
+.spx-c{width:300px;border:1px solid #DDD;border-radius:4px}
+.spx-c .aip{height:169px}
+.spx-c .aip-lb{left:10px;bottom:12px;height:21px;padding:0 7px;border-radius:3px;background:rgba(0,0,0,.66);font:400 12px/21px var(--kr)}
+.spx-mute{position:absolute;right:10px;bottom:10px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center}
+.spx-pg{position:absolute;left:0;right:0;bottom:0;z-index:2;height:2px;background:rgba(255,255,255,.25)}
+.spx-pg i{display:block;height:100%;background:#fff;animation:spxpg 10.4s linear infinite}
+@keyframes spxpg{from{width:0}to{width:100%}}
+.spx-bd{padding:14px 14px 16px}
+.spx-bs{margin:0;font:500 12px/17px var(--kr);color:#242424;letter-spacing:-.2px}
+.spx-ttl{display:flex;align-items:center;gap:6px;margin-top:4px;min-width:0}
+.spx-ttl b{min-width:0;font:500 16px/24px var(--kr);color:#000;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spx-hc{flex:none;height:22px;padding:0 7px;border:1px solid #DDD;border-radius:3px;background:#fff;font:400 12px/20px var(--kr);color:#242424;letter-spacing:-.2px}
+.spx-one{margin:4px 0 0;height:42px;font:400 14px/21px var(--kr);color:#3D3D3D;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spx-bt{display:flex;gap:6px;margin-top:14px}
+.spx-ob{flex:1;height:38px;border:1px solid #CFCFCF;border-radius:4px;background:#fff;color:#242424;font:400 14px/1 var(--kr);letter-spacing:-.3px}
 
 /* 예매 가능한 영화관 시트 */
 .spx-ov{position:absolute;inset:0;z-index:60}
 .spx-dim{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .32s}
-.spx-pn{word-break:keep-all;position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:#fff;color:#000;border-radius:12px 12px 0 0;padding-bottom:34px;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.spx-pn{word-break:keep-all;position:absolute;left:0;right:0;bottom:0;max-height:78%;display:flex;flex-direction:column;background:#fff;color:#000;border-radius:12px 12px 0 0;padding-bottom:34px;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .spx-ov.on .spx-dim{opacity:1}.spx-ov.on .spx-pn{transform:none}
-.spx-sh{position:relative;height:56px;display:flex;align-items:center;justify-content:center;font:500 15.5px/22px var(--kr);letter-spacing:-.3px;flex:none}
-.spx-sh button{position:absolute;right:8px;top:6px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#242424}
-.spx-mv{display:flex;gap:10px;align-items:center;padding:2px 20px 14px;border-bottom:1px solid #eee;flex:none}
+.spx-sh{position:relative;height:52px;display:flex;align-items:center;justify-content:center;font:500 15.5px/22px var(--kr);letter-spacing:-.3px;flex:none}
+.spx-sh button{position:absolute;right:6px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#242424}
+.spx-mv{display:flex;gap:10px;align-items:center;padding:2px 20px 14px;border-bottom:1px solid #EEE;flex:none}
 .spx-mv img{width:36px;height:52px;border-radius:2px;object-fit:cover}
-.spx-mv p{display:flex;gap:5px;align-items:center;font:400 15px/22px var(--kr);letter-spacing:-.3px}
-.spx-mv small{font:400 12px/17px var(--kr);color:#3d3d3d}
+.spx-mv p{display:flex;gap:5px;align-items:center;font:400 15px/22px var(--kr);letter-spacing:-.3px;color:#000}
+.spx-mv small{display:block;font:400 12px/17px var(--kr);color:#3D3D3D}
 .spx-cap{padding:14px 20px 6px;font:400 12px/17px var(--kr);color:#999;flex:none}
 .spx-ls{overflow-y:auto;scrollbar-width:none}
-.spx-tr{width:100%;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #eee;text-align:left;color:#999}
+.spx-tr{width:100%;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #EEE;text-align:left;color:#999}
 .spx-tr p{font:400 15px/22px var(--kr);color:#000;letter-spacing:-.3px}
-.spx-tr p span{font:400 13px var(--num);color:#3d3d3d}
+.spx-tr p span{font:400 13px var(--num);color:#3D3D3D;font-feature-settings:'tnum'}
 .spx-tr small{display:block;font:400 12px/17px var(--kr);color:#999}
-.spx-0{padding:40px 20px;text-align:center;font:400 14px/21px var(--kr);color:#3d3d3d}
+.spx-0{padding:40px 20px;text-align:center;font:400 14px/21px var(--kr);color:#3D3D3D}
+.spx-pn p,.spx-pn small{margin-top:0;margin-bottom:0}
 
-/* 예매 시트 스페셜: 관 카드 · 한 줄 설명 */
-.spx-blk{padding:2px 0 6px;border-bottom:8px solid #f5f5f5}
-.spx-mh{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 0}
-.spx-mh h4{margin:0;font:500 15px/22px var(--kr);letter-spacing:-.4px;color:#000}
+/* 예매 시트 스페셜: 칩 · 관 카드 · 한 줄 설명 · 회차 수 */
+.spkr button{height:30px;padding:0 13px;border:1px solid #DDD;border-radius:999px;font:400 13.5px/28px var(--kr);color:#242424}
+.spkr button.on{border-color:#EA3F46;color:#EA3F46}
+.spkw .spkr{padding-right:20px}
+.spx-blk{border-bottom:8px solid #F5F5F5}
+.spx-blk p,.spx-blk h4{margin:0}
+.spx-mh{display:flex;justify-content:space-between;align-items:baseline;padding:18px 20px 0}
+.spx-mh h4{font:500 15px/22px var(--kr);letter-spacing:-.3px;color:#000}
 .spx-mh span{font:400 12px var(--kr);color:#999}
-.spx-ms{display:grid;grid-template-columns:repeat(3,126px);gap:12px 6px;padding:10px 20px 14px}
+.spx-ms{display:grid;grid-template-columns:repeat(3,126px);gap:12px 6px;padding:10px 20px 18px}
 .spx-mi{width:126px;text-align:left}
 .spx-mi i{display:block;width:126px;height:64px;border-radius:4px;background:#222 center/cover no-repeat}
-.spx-mi p{margin:6px 0 0;font:500 13.5px/19px var(--kr);color:#242424;letter-spacing:-.3px}
-.spx-mi span{display:block;font:400 12px/17px var(--kr);color:#3d3d3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
-.spx-sum{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 40px);height:40px;margin:12px 20px 10px;padding:0 8px 0 12px;background:#f5f5f5;border-radius:4px;text-align:left}
+.spx-mi p{margin-top:6px!important;font:500 13.5px/19px var(--kr);color:#242424;letter-spacing:-.3px}
+.spx-mi span{display:block;font:400 12px/17px var(--kr);color:#3D3D3D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
+.spx-sum{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 40px);height:40px;margin:12px 20px 14px;padding:0 6px 0 12px;background:#F5F5F5;border-radius:4px;text-align:left}
 .spx-sum span{font:400 13.5px/20px var(--kr);color:#242424;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spx-sum em{flex:none;display:flex;align-items:center;gap:4px;font:400 12px var(--kr);font-style:normal;color:#242424;text-decoration:underline;text-underline-offset:3px}
-.spx-sum em svg{width:6px;height:10px}
+.spx-sum em{flex:none;display:flex;align-items:center;font:400 12px var(--kr);font-style:normal;color:#242424;text-decoration:underline;text-underline-offset:3px}
+.spx-cnt{margin:0;padding:6px 20px 0;font:400 12px/17px var(--kr);color:#999}
 
 /* 추천 상세 · 관 설명(어두운 화면) */
-.spr-p .spr-sc{position:absolute;top:110px;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;background:#000;color:#fff;scrollbar-width:none;overscroll-behavior:contain}
+.spr-p .spr-sc{position:absolute;top:110px;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;background:#050708;color:#fff;scrollbar-width:none;overscroll-behavior:contain}
 .spr-p .spr-sc::-webkit-scrollbar{display:none}
 .spr{padding:0 20px;word-break:keep-all}
-.spr .fx{margin-top:14px}
-.spr-ph{height:190px;margin:14px -20px 0;background:#111 center/cover no-repeat}
+.spr p,.spr h3,.spr h4{margin:0}
+.spr>.fx:first-child{margin-top:14px}
+.spr .fx h4,.spr .air-sec h4,.spr-sec h4{margin:0 0 12px;font:500 16px/22px var(--kr);letter-spacing:-.3px;color:#fff}
+.spr .air-sec{margin-top:28px}
 .spr-top{display:flex;gap:12px;align-items:flex-end;margin-top:24px}
 .spr-top img{width:64px;height:92px;border-radius:3px;object-fit:cover;flex:none;background:#222}
 .spr-top.nopo{align-items:flex-start}
-.spr-mv{display:flex;gap:5px;align-items:center;margin:0;font:400 12px/17px var(--kr);color:#aaa}
-.spr-top h3{margin:3px 0 0;font:500 22px/29px var(--kr);letter-spacing:-.6px;color:#fff}
-.spr-bs{margin:2px 0 0;font:400 12px/17px var(--kr);color:#a8a8a8;letter-spacing:-.3px}
-.spr-one{margin:16px 0 0;font:400 15px/22px var(--kr);color:#fff;letter-spacing:-.4px}
-.spr-sec{margin-top:30px}
-.spr-sec h4{margin:0 0 12px;font:500 18px/1.3 var(--kr);letter-spacing:-.6px;color:#fff}
-.spr-scn{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #222}
-.spr-scn .im{width:112px;height:63px;border-radius:3px;background:#222 center/cover no-repeat;flex:none}
-.spr-scn p{margin:0;font:400 12px/17px var(--kr);color:#8c8c8c}
-.spr-scn b{display:block;margin-top:2px;font:500 14px/20px var(--kr);color:#fff;letter-spacing:-.3px}
-.spr-scn span{font:400 13px/19px var(--kr);color:#bdbdbd;letter-spacing:-.3px}
-.spr-feel{margin:0;font:400 14.5px/22px var(--kr);color:#fff;letter-spacing:-.4px}
-.spr-warn{margin:12px 0 0;padding:12px 14px;background:#1f2021;border-radius:4px;font:400 13px/20px var(--kr);color:#ccc;letter-spacing:-.3px}
+.spr-mv{display:flex;gap:5px;align-items:center;font:400 12px/17px var(--kr);color:#aaa}
+.spr-top h3{margin-top:3px;font:500 22px/29px var(--kr);letter-spacing:-.5px;color:#fff}
+.spr-bs{margin-top:2px!important;font:400 12px/17px var(--kr);color:#A8A8A8;letter-spacing:-.2px}
+.spr-fl{margin-top:2px!important;font:400 14px/21px var(--kr);color:#A8A8A8;letter-spacing:-.3px}
+.spr-one{margin-top:18px!important;font:400 15px/22px var(--kr);color:#fff;letter-spacing:-.3px}
+.spr-sec{margin-top:28px}
+.spr-scn{display:flex;gap:12px;padding:12px 0;border-top:1px solid #1F2021}
+.spr-scn .im{width:112px;height:75px;border-radius:4px;background:#222 center/cover no-repeat;flex:none}
+.spr-scn p{font:400 12px/17px var(--kr);color:#8A8A8A}
+.spr-scn b{display:block;margin-top:2px;font:500 15px/22px var(--kr);color:#fff;letter-spacing:-.3px}
+.spr-scn span{display:block;margin-top:2px;font:400 13.5px/20px var(--kr);color:#A8A8A8;letter-spacing:-.3px}
+.spr-feel{font:400 14px/21px var(--kr);color:#ddd;letter-spacing:-.3px}
+.spr-warn{margin-top:14px!important;padding:14px 16px;background:#1F2021;border-radius:4px;font:400 13.5px/20px var(--kr);color:#ddd;letter-spacing:-.3px}
+.spr>.spr-warn{margin-top:22px!important}
 .spr-warn b{font-weight:500;color:#fff}
-.spr-more{display:flex;align-items:center;gap:6px;margin-top:12px;font:400 13px/20px var(--kr);color:#ddd;text-decoration:underline;text-underline-offset:3px}
-.spr-more svg{width:6px;height:10px}
-.spr-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #222;text-align:left;color:#8a8a8a}
-.spr-alt b{display:block;font:500 14.5px/21px var(--kr);color:#fff;letter-spacing:-.3px}
-.spr-alt small{display:block;font:400 12.5px/18px var(--kr);color:#a8a8a8;letter-spacing:-.3px}
-.spr-st{display:flex;gap:6px;margin-bottom:6px}
-.spr-st div{flex:1;padding:12px 10px;background:#1f2021;border-radius:4px}
-.spr-st b{display:block;font:500 15px/21px var(--kr);color:#fff}
-.spr-st span{font:400 12px/17px var(--kr);color:#a8a8a8}
-.spr-df{padding:12px 0;border-bottom:1px solid #222}
-.spr-df b{display:block;font:500 14px/20px var(--kr);color:#fff;letter-spacing:-.3px}
-.spr-df span{font:400 13px/19px var(--kr);color:#bdbdbd;letter-spacing:-.3px}
+.spr-more{display:flex;align-items:center;gap:2px;margin-top:12px;font:400 13px/20px var(--kr);color:#ddd;text-decoration:underline;text-underline-offset:3px}
+.spr-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 0;border-top:1px solid #1F2021;text-align:left;color:#888}
+.spr-alt b{display:block;font:500 15px/22px var(--kr);color:#fff;letter-spacing:-.3px}
+.spr-alt small{display:block;margin-top:2px;font:400 13px/19px var(--kr);color:#A8A8A8;letter-spacing:-.3px}
+.spr-st{display:flex;gap:6px}
+.spr-st div{flex:1;min-width:0;padding:12px 6px;border:1px solid #333;border-radius:4px;text-align:center}
+.spr-st .spx-ic{display:block;margin:0 auto;color:#bbb}
+.spr-st b{display:block;margin-top:6px;font:500 16px/22px var(--num);color:#fff;letter-spacing:-.3px}
+.spr-st span{display:block;font:400 11px/16px var(--kr);color:#999}
+.spr-df{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #1F2021}
+.spr-st+.spr-df{margin-top:6px}
+.spr-df .spx-ic{color:#fff;margin-top:2px}
+.spr-df b{display:block;font:500 15px/22px var(--kr);color:#fff;letter-spacing:-.3px}
+.spr-df div span{display:block;margin-top:2px;font:400 13.5px/20px var(--kr);color:#A8A8A8;letter-spacing:-.3px}
 .spr-pl{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
-.spr-pl button{flex:none;width:96px;text-align:left}
-.spr-pl img,.spr-pl i{display:block;width:96px;height:137px;border-radius:3px;object-fit:cover;background:#222}
-.spr-pl span{display:block;margin-top:6px;font:400 12.5px/18px var(--kr);color:#ddd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spr-pl button{flex:none;width:80px;text-align:left}
+.spr-pl img,.spr-pl i{display:block;width:80px;height:114px;border-radius:3px;object-fit:cover;background:#222}
+.spr-pl span{display:block;margin-top:6px;font:400 12px/17px var(--kr);color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spr-pad{display:block;height:120px}
-.spr-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:8px 20px 34px;background:#050708;border-top:1px solid #222}
-.spr-go{width:100%;height:48px;border-radius:3px;background:#eb3f46;color:#fff;font:400 15px/1 var(--kr);letter-spacing:-.3px}
-.spx-pn p,.spx-pn small,.spx-blk p,.spx-blk h4{margin-top:0;margin-bottom:0}
-.spx-tr small,.spx-mv small{margin-top:1px}
+.spr-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:10px 20px 34px;background:#050708;border-top:1px solid #1F2021}
+.spr-go{width:100%;height:44px;border-radius:3px;background:#EA3F46;color:#fff;font:400 15px/1 var(--kr);letter-spacing:-.3px}
 </style>
 <aside class="side jmp">
 <button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
@@ -3094,7 +3122,7 @@ function aiScreenImg(t,k){const v={MX4D:'931',수퍼LED:'988'}[k];if(v)return `<
   return `<i class="aiimg ps" style="background-image:url(${aiPoster(t)})"></i>`}
 
 /* ---------- F-08 · F-09: 홈 — '지금 인기있는' 포스터 줄 바로 아래에 AI 맞춤 제안(2026-11-30 사용자: 포스터 밑으로, 박스 더 크게, 관람평 빼고 미리 체험 강화) ---------- */
-const AI_H=436,AI_AT=412;   // AI 영역 높이 · 홈 안 위치(포스터 줄이 끝난 자리). 그 아래 홈은 AI_H만큼 내려감
+const AI_H=448,AI_AT=412;   // AI 영역 높이 · 홈 안 위치(포스터 줄이 끝난 자리). 그 아래 홈은 AI_H만큼 내려감
 // 카드 윗부분: 그 영화의 예고편 장면(트레일러 캡처)을 천천히 바꿔 보여 줌. 예고편이 없으면 스틸컷 → 포스터 순
 const AI_CW=318,AI_CH=176;
 const AI_TR={'오디세이':'24128','웨일폴: 고래에 먹힌 남자':'24977','스트리트 파이터':'24346','실낙원':'24910'};   // 롯데시네마 공식 예고편에서 7초씩 잘라 만든 영상(assets/ai_tr/)
@@ -3978,81 +4006,96 @@ function fxMount(root,scr){root.querySelectorAll('.fx:not([data-on])').forEach(e
   requestAnimationFrame(tick)})}
 
 /* ==========================================================================
-   스페셜관 기능 합본(2026-12-12) — 시안 프로토타입(특별관프로토타입 v0.5)을 To-Be에 옮김
-   - 홈 '영화에 맞는 특별한 경험' 카드: aiHomeHTML을 덮어씀(회차 · 요금 빼고, 자세히 보기 / 예매하기)
+   스페셜관 기능 합본(2026-12-12, 같은 날 2차) — 시안 프로토타입(특별관프로토타입 v0.5)을 To-Be에 옮김
+   - 홈 '영화에 맞는 특별한 경험' 카드: aiHomeHTML을 덮어씀(링크 시안 카드 그대로: 300 폭 · 예고편 169 · 자세히 보기 / 예매하기)
    - 추천 상세 '영화랑 어울리는 특별관 추천': openPreview를 덮어씀
        특징 영상(ai_fx) → ○○로 보면 → 이 영화에서 달라지는 점 2개 → 관람객은 이렇게 말했어요(airReview) → ○○는 이런 곳 → 다른 관도 추천해요
    - 예매 가능한 영화관 시트 → 예매 시트(영화 예매 · 고른 영화관 · 스페셜 · 그 관 칩)
-   - 예매 시트 '스페셜': 관 카드(이 영화관에서 볼 수 있는 스페셜관) · 관을 고르면 한 줄 설명 → 관 설명 화면
-   - 그 밖의 AI 화면(상황 문장 검색 · 정보 시트 · 미리 체험)은 데이터는 두고 입구만 숨김
-   데이터: AI_REC · AI_REVIEW · AI_SC_P · AI_FX · SPI_IMG(기존 그대로). 관 설명 문구 SPN은 시안에서 쓴 것
+   - 예매 시트 '스페셜': 지금 예매할 수 있는 관만 칩 · 관 카드(로고 이미지) · 관을 고르면 한 줄 설명 · 회차 수 줄
+   - 겹치는 팀 화면: 스페셜관 정보 시트(spInfo, 관끼리 비교 포함)는 내 관 설명 화면으로 바꿈(2026-12-12 사용자 결정)
+   - 그 밖의 AI 화면(상황 문장 검색)은 데이터는 두고 입구만 숨김
+   데이터: AI_REC · AI_REVIEW · AI_SC_P · AI_FX · SPI_IMG(기존). 관 이미지 assets/sp_tile(앱 스페셜관 목록 캡처에서 자름)
+   관 설명 문구 SPN: 리클라이너 · 씨네커플 · 수퍼LED · 씨네패밀리는 앱 공식 소개(사용자 캡처 2026-12-12) 기준, 나머지는 시안 문구
    ========================================================================== */
+const SPI_ICO={screen:'<path d="M3 6c6-2 12-2 18 0v10c-6-2-12-2-18 0z"/>',sound:'<path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 7c2.5 2.8 2.5 7.2 0 10"/>',
+  seat:'<path d="M7 4h8a2 2 0 012 2v7H7z"/><path d="M5 11v6h14v-6M7 17v3M17 17v3"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  wind:'<path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"/>',
+  door:'<path d="M6 21V4h12v17M4 21h16"/><circle cx="15" cy="13" r=".8"/>',right:'<path d="M9 5l7 7-7 7"/>',
+  mute:'<path d="M5 10v4h3l5 4V6l-5 4z"/><path d="M17 10l4 4M21 10l-4 4"/>'};
+const spIc=(n,s='')=>`<span class="spx-ic" style="${s}"><svg viewBox="0 0 24 24" aria-hidden="true">${SPI_ICO[n]||''}</svg></span>`;
+// stats: [아이콘, 큰 글자, 작은 글자] · diff: [아이콘, 제목, 설명]
 const SPN={
-  SPLEX:{feel:'양옆까지 화면이 꽉 차요',sum:'넓은 장면일수록 화면이 시야를 꽉 채워요',stats:[['34m','가로 화면'],['4K 레이저','영사기'],['Atmos','360° 사운드']],
-    diff:[['화면이 시야를 가득 채워요','가로 34m의 휘어진 화면이라 넓은 장면에서 몰입이 커요.'],['머리 위에서도 소리가 들려요','천장까지 스피커가 있어 소리가 사방에서 들려요.']],
+  SPLEX:{feel:'양옆까지 화면이 꽉 차요',sum:'넓은 장면일수록 화면이 시야를 꽉 채워요',stats:[['screen','34m','가로 화면'],['eye','4K 레이저','영사기'],['sound','Atmos','360° 사운드']],
+    diff:[['screen','화면이 시야를 가득 채워요','가로 34m의 휘어진 화면이라 넓은 장면에서 몰입이 커요.'],['sound','머리 위에서도 소리가 들려요','천장까지 스피커가 있어 소리가 사방에서 들려요.']],
     warn:'화면이 넓어 앞쪽 줄은 고개를 돌려 봐야 해요. 가운데보다 뒤쪽 줄을 추천해요.'},
-  광음시네마:{feel:'소리가 몸으로 울려요',sum:'큰 소리가 날 때 가슴과 의자까지 울려요',stats:[['초저음','우퍼 스피커'],['4K 레이저','영사기'],['광음','전용 음향']],
-    diff:[['낮은 소리가 몸에 전해져요','초저음 우퍼 스피커가 폭발 · 타격음을 묵직하게 들려줘요.'],['화면도 선명해요','4K 레이저 영사기로 어두운 장면도 또렷해요.']],
+  광음시네마:{feel:'소리가 몸으로 울려요',sum:'큰 소리가 날 때 가슴과 의자까지 울려요',stats:[['sound','초저음','우퍼 스피커'],['eye','4K 레이저','영사기'],['sound','광음','전용 음향']],
+    diff:[['sound','낮은 소리가 몸에 전해져요','초저음 우퍼 스피커가 폭발 · 타격음을 묵직하게 들려줘요.'],['eye','화면도 선명해요','4K 레이저 영사기로 어두운 장면도 또렷해요.']],
     warn:'소리가 크고 낮게 울려요. 큰 소리가 불편하면 뒤쪽 가운데 자리가 편해요.'},
-  MX4D:{feel:'의자가 함께 움직여요',sum:'장면에 맞춰 의자가 움직이고 바람이 불어요',stats:[['움직임','좌석 효과'],['바람','효과'],['물','효과']],
-    diff:[['좌석이 장면을 따라 움직여요','달리고 부딪치는 장면에서 몸이 함께 흔들려요.'],['바람 · 물 효과가 있어요','폭풍 · 바다 장면에서 바람과 물이 와요.']],
+  MX4D:{feel:'의자가 함께 움직여요',sum:'장면에 맞춰 의자가 움직이고 바람이 불어요',stats:[['seat','움직임','좌석 효과'],['wind','바람','효과'],['drop','물','효과']],
+    diff:[['seat','좌석이 장면을 따라 움직여요','달리고 부딪치는 장면에서 몸이 함께 흔들려요.'],['wind','바람 · 물 효과가 있어요','폭풍 · 바다 장면에서 바람과 물이 와요.']],
     warn:'좌석이 흔들리고 물이 튈 수 있어요. 음료는 뚜껑을 닫아 두세요.'},
-  CHARLOTTE:{feel:'누운 듯 편하게 봐요',sum:'등받이를 젖히고 긴 영화도 편하게 봐요',stats:[['32석','작은 관'],['전동','리클라이너'],['2인','칸막이 좌석']],
-    diff:[['등받이를 젖히고 봐요','전동 리클라이너라 긴 영화도 자세를 바꿔 가며 편해요.'],['옆자리에 덜 신경 써요','2인 칸막이 좌석이라 영화에 더 집중할 수 있어요.']],
+  CHARLOTTE:{feel:'누운 듯 편하게 봐요',sum:'등받이를 젖히고 긴 영화도 편하게 봐요',stats:[['seat','32석','작은 관'],['seat','전동','리클라이너'],['users','2인','칸막이 좌석']],
+    diff:[['seat','등받이를 젖히고 봐요','전동 리클라이너라 긴 영화도 자세를 바꿔 가며 편해요.'],['users','옆자리에 덜 신경 써요','2인 칸막이 좌석이라 영화에 더 집중할 수 있어요.']],
     warn:'좌석이 32석뿐이라 인기 회차는 빨리 차요.'},
-  광음LED:{feel:'검은 장면도 또렷해요',sum:'스스로 빛나는 화면이라 어두운 장면도 또렷해요',stats:[['LED','화면'],['또렷한','검은색'],['광음','전용 음향']],
-    diff:[['화면이 스스로 빛나요','영사기 대신 LED 화면이라 밝고 선명해요.'],['검은색이 진해요','어두운 장면에서도 형체가 또렷하게 보여요.']],
+  광음LED:{feel:'검은 장면도 또렷해요',sum:'스스로 빛나는 화면이라 어두운 장면도 또렷해요',stats:[['screen','LED','화면'],['eye','또렷한','검은색'],['sound','광음','전용 음향']],
+    diff:[['screen','화면이 스스로 빛나요','영사기 대신 LED 화면이라 밝고 선명해요.'],['eye','검은색이 진해요','어두운 장면에서도 형체가 또렷하게 보여요.']],
     warn:'화면이 밝아 맨 앞줄은 눈이 부실 수 있어요.'},
-  수퍼LED:{feel:'밝은 화면을 기대어 봐요',sum:'스스로 빛나는 LED 화면을 리클라이너에서 봐요',stats:[['LED','화면'],['리클라이너','좌석'],['밝은','화면']],
-    diff:[['화면이 스스로 빛나요','영사기 대신 LED 화면이라 밝고 선명해요.'],['등받이를 젖히고 봐요','리클라이너 좌석이라 편한 자세로 봐요.']],
-    warn:'화면이 밝아 맨 앞줄은 눈이 부실 수 있어요.'},
-  리클라이너:{feel:'등받이를 젖히고 봐요',sum:'전 좌석 리클라이너라 긴 영화도 편해요',stats:[['전 좌석','리클라이너'],['넓은','좌석 간격']],
-    diff:[['등받이를 젖혀요','버튼으로 등받이와 발받침을 조절해요.'],['긴 영화도 편해요','자세를 바꿔 가며 볼 수 있어요.']],
-    warn:'인기 회차는 가운데 줄이 먼저 차요.'},
-  cineFamily:{feel:'소파에 나란히 앉아요',sum:'가족이 한 소파에 나란히 앉아 함께 봐요',stats:[['소파','좌석'],['가족','여럿이 함께'],['룸','따로 들어가는 관']],
-    diff:[['소파에 나란히 앉아요','여럿이 한 소파에 앉아 함께 웃으며 봐요.'],['아이와 보기 좋아요','가족 단위로 앉아 주변에 덜 신경 써요.']],
-    warn:'여럿이 함께 쓰는 좌석이라 인원에 맞춰 예매해요.'},
-  씨네커플:{feel:'둘이 나란히 앉아요',sum:'둘만 쓰는 커플석에서 함께 봐요',stats:[['2인','커플석']],
-    diff:[['둘만 앉는 좌석','팔걸이 없이 둘이 붙어 앉아요.']],warn:'2인 좌석이라 짝수 인원으로 예매해요.'}};
+  수퍼LED:{feel:'색이 진하고 선명해요',sum:'영사기 없이 화면이 스스로 빛나 색이 선명해요',stats:[['screen','LED','영사기 없는 화면'],['eye','무한대','명암비'],['screen','균일한','밝기']],
+    diff:[['screen','화면이 스스로 빛나요','픽셀이 스스로 빛을 내 명암비와 색 재현력이 뛰어나요.'],['eye','구석까지 밝기가 같아요','화면 어느 부분에서도 밝기가 고르게 유지돼 숨은 디테일까지 보여요.']]},
+  리클라이너:{feel:'젖혀서 편하게 봐요',sum:'각도를 조절하는 가죽 소파에서 편하게 봐요',stats:[['seat','각도 조절','리클라이너'],['seat','가죽 소파','푹신한 좌석'],['users','넓은','좌석 간격']],
+    diff:[['seat','내 몸에 맞게 젖혀요','좌석 오른쪽 버튼으로 원하는 높낮이까지 손쉽게 조절해요.'],['users','넓고 푹신해요','넓은 가죽 소파와 넓은 좌석 간격으로 편하게 봐요.']]},
+  cineFamily:{feel:'소파에 나란히 앉아요',sum:'가족이 한 부스에 나란히 앉아 함께 봐요',stats:[['seat','소파','좌석'],['users','4 · 6인','부스'],['door','독립','관람 부스']],
+    diff:[['door','우리만 쓰는 부스예요','영화관 안에 따로 마련된 부스라 독립된 공간에서 봐요.'],['users','아이와 보기 좋아요','가족 단위로 앉아 주변에 덜 신경 써요.']],
+    warn:'부스 전체 좌석(4인 또는 6인)을 한 번에 예매해요.'},
+  씨네커플:{feel:'둘만의 커플석',sum:'넓은 독립형 커플석에서 둘이 오붓하게 봐요',stats:[['users','2인','커플석'],['seat','독립형','넓은 좌석'],['door','둘만의','공간']],
+    diff:[['users','둘만의 공간이에요','넓은 독립형 좌석이라 주변 눈치 보지 않고 봐요.'],['seat','데이트에 좋아요','영화를 보는 내내 둘만의 오붓한 시간을 보내요.']],
+    warn:'2인 좌석이라 2명 단위로 예매해요.'}};
+const SPTILE={SPLEX:'splex',광음시네마:'gw',MX4D:'mx4d',CHARLOTTE:'charlotte',광음LED:'gled',수퍼LED:'sled',리클라이너:'recliner',cineFamily:'family',씨네커플:'couple'};
 const spnImg=k=>{const m=typeof SPI_IMG!=='undefined'?SPI_IMG:window.SPI_IMG;return (m&&m[k])||''};
+const spnTile=k=>SPTILE[k]?`assets/sp_tile/${SPTILE[k]}.jpg`:spnImg(k);
 const spnPo=t=>{const m=D.movies[t]||{};return m.p||m.th||''};
-const spnChev='<svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
-const spnHero=k=>fxHTML(k)||(spnImg(k)?`<div class="spr-ph" style="background-image:url(${spnImg(k)})"></div>`:'');
+const spnChev=spIc('right','width:16px;height:16px');
+// 3D 영상이 없는 관(광음LED · 씨네커플)은 같은 자리에 관 사진
+const spnHero=k=>fxHTML(k)||`<section class="fx spr-ph"><h4>${esc(aiSpNm(k))}의 특징</h4><div class="fx-vw" style="background:#111 url(${k==='씨네커플'?'assets/sp_tile/couple_hero.jpg':spnImg(k)}) center/cover no-repeat"></div></section>`;
+// 사용자 위치(평촌 근처, 팀 '가까운 영화관' 기준)에서 영화관까지 거리
+const SPX_ME='평촌(범계역)';
+const spxKm=th=>{if(NEARKM[th])return parseFloat(NEARKM[th]);const k=kmTo(SPX_ME,th);return k<900?k+parseFloat(NEARKM[SPX_ME]||0):null};
 
 /* ---------- 홈 카드 ---------- */
 aiHomeHTML=function(){
   const cards=AI_PICKS.map(p=>{const M=AI_REC[p.t];if(!M||!M.picks[p.k]||!aiHalls(p.t).includes(p.k))return '';const m=D.movies[p.t]||{r:'ALL'},B=airBasis(p.t,p.k),v=`${esc(p.t)}|${p.k}`;
-    return `<div class="aic spx-c" data-aipv="${v}" role="button" tabindex="0" aria-label="${esc(p.t)} ${aiSpNm(p.k)} 자세히 보기">
-      <div class="aip">${aiCardImg(p.t)}</div>
-      <div class="aic-b"><p class="aic-bs">${B.label} 추천</p><div class="aic-r">${rateBadge(m.r,'spx-rt')}<b class="aic-t">${esc(p.t.split(':')[0])}</b><span class="aic-h">${aiSpNm(p.k)}</span></div>
-        <p class="aic-w">${esc(M.picks[p.k].one)}</p>
-        <div class="spx-bt"><button type="button" data-aipv="${v}">자세히 보기</button><button type="button" data-spxbk="${v}">예매하기</button></div></div></div>`}).join('');
-  return `<div class="aih spx-h" style="top:${AI_AT}px;height:${AI_H}px"><div class="aih-h"><div class="aih-t"><b>영화에 맞는 특별한 경험</b></div><p class="spx-sub">관람평과 영화 정보로 골랐어요</p></div>
-    <div class="aicar">${cards}<i class="aic-end"></i></div></div>`};
+    return `<article class="aic spx-c" data-aipv="${v}" role="button" tabindex="0" aria-label="${esc(p.t)} ${aiSpNm(p.k)} 자세히 보기">
+      <div class="aip">${aiCardImg(p.t)}<span class="spx-mute">${spIc('mute','width:16px;height:16px')}</span><span class="spx-pg"><i></i></span></div>
+      <div class="spx-bd"><p class="spx-bs">${B.label} 추천</p><div class="spx-ttl">${rateBadge(m.r,'spx-rt')}<b>${esc(p.t.split(':')[0])}</b><span class="spx-hc">${aiSpNm(p.k)}</span></div>
+        <p class="spx-one">${esc(M.picks[p.k].one)}</p>
+        <div class="spx-bt"><button type="button" class="spx-ob" data-aipv="${v}">자세히 보기</button><button type="button" class="spx-ob" data-spxbk="${v}">예매하기</button></div></div></article>`}).join('');
+  return `<div class="aih spx-h" style="top:${AI_AT}px;height:${AI_H}px"><div class="spx-rh"><h3>영화에 맞는 특별한 경험</h3><p>관람평과 영화 정보로 골랐어요</p></div>
+    <div class="aicar spx-recs">${cards}<i class="aic-end"></i></div></div>`};
 
 /* ---------- 예매 가능한 영화관 시트 ---------- */
 const spxAt=(t,k,th)=>D.dates.map(d=>d.id).filter(dt=>(schedOf(th)[dt]||[]).some(s=>s.m===t&&s.spl===k&&!isPast(dt,s.s)&&s.r>0));
 function spxTheaters(t,k){const host=stack[stack.length-1].el,nm=aiSpNm(k),m=D.movies[t]||{r:'ALL'};
-  const km=th=>NEARKM[th]?parseFloat(NEARKM[th]):null;
-  let L=spThs(k).map(th=>{const ds=spxAt(t,k,th);if(!ds.length)return null;const s=(schedOf(th)[ds[0]]||[]).find(x=>x.m===t&&x.spl===k);return {th,h:s&&s.h,km:km(th)}}).filter(Boolean);
-  const top=th=>th===AI_TH?0:th===D.defaultTheater?1:2;L.sort((a,b)=>top(a.th)-top(b.th)||(a.km??999)-(b.km??999)||a.th.localeCompare(b.th,'ko'));
+  const L=spThs(k).map(th=>{const ds=spxAt(t,k,th);if(!ds.length)return null;const s=(schedOf(th)[ds[0]]||[]).find(x=>x.m===t&&x.spl===k);return {th,h:s&&s.h,km:spxKm(th)}}).filter(Boolean)
+    .sort((a,b)=>(a.km??9999)-(b.km??9999)||a.th.localeCompare(b.th,'ko'));
   const ov=document.createElement('div');ov.className='spx-ov';
   ov.innerHTML=`<div class="spx-dim" data-spxx></div><div class="spx-pn" role="dialog" aria-label="예매 가능한 영화관"><div class="spx-sh">예매 가능한 영화관<button data-spxx aria-label="닫기">${ico.x||'×'}</button></div>
     <div class="spx-mv">${spnPo(t)?`<img src="${spnPo(t)}" alt="">`:''}<div><p>${rateBadge(m.r,'spx-rt')}${esc(t)}</p><small>${esc(nm)}로 보기</small></div></div>
     <p class="spx-cap">이 영화를 ${esc(nm)}에서 상영하는 영화관 · 가까운 순</p>
-    <div class="spx-ls">${L.length?L.map(x=>`<button class="spx-tr" data-spxth="${esc(x.th)}"><div><p>${esc(x.th)}${x.km!=null?` <span>(${x.km.toFixed(1)}KM)</span>`:''}</p><small>${esc(nm)}${x.h?` ${x.h}관`:''}</small></div>${spnChev}</button>`).join(''):`<p class="spx-0">지금 예매할 수 있는 ${esc(nm)} 회차가 없어요.</p>`}</div></div>`;
+    <div class="spx-ls">${L.length?L.map(x=>`<button class="spx-tr" data-spxth="${esc(x.th)}"><div><p>${esc(x.th)}${x.km!=null?` <span>(${x.km.toFixed(1)}KM)</span>`:''}</p><small>${esc(nm)}${x.h?` ${x.h}관`:''}</small></div>${spIc('right','width:20px;height:20px')}</button>`).join(''):`<p class="spx-0">지금 예매할 수 있는 ${esc(nm)} 회차가 없습니다.</p>`}</div></div>`;
   host.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
   const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),320)};
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-spxx],[data-spxth]');if(!b)return;e.stopPropagation();close();if(b.dataset.spxth)setTimeout(()=>spxBook(t,k,b.dataset.spxth),180)})}
 // 예매 시트: 영화 예매 · 고른 영화관 한 칸 · 스페셜 · 그 관 칩 · 그 관 회차가 있는 첫 날짜
+let spxLastTh;
 function spxBook(t,k,th){const ds=spxAt(t,k,th);FLOW++;openBooking({movie:t});
-  Object.assign(BK,{tab:'movie',movie:t,slots:[th,null,null],active:0,filter:'special',spk:k,date:ds[0]||D.today,hour:null,cmp:false,panel:null});renderBK()}
+  Object.assign(BK,{tab:'movie',movie:t,slots:[th,null,null],active:0,filter:'special',spk:k,date:ds[0]||D.today,hour:null,cmp:false,panel:null});spxLastTh=th;renderBK()}
 // 홈 카드의 예매하기는 카드 전체(자세히 보기)보다 먼저
 document.addEventListener('click',e=>{const b=e.target.closest('[data-spxbk]');if(!b)return;e.preventDefault();e.stopPropagation();const [t,k]=b.dataset.spxbk.split('|');spxTheaters(t,k)},true);
 
 /* ---------- 추천 상세: 영화랑 어울리는 특별관 추천 ---------- */
 openPreview=function(t,k){const M=AI_REC[t];if(!M)return _pvDetail(t,k);
-  const on=aiHalls(t),usable=Object.keys(M.picks).filter(x=>on.includes(x));if(!usable.length)return toast('이 영화는 스페셜관 상영 일정이 없어요.');
+  const on=aiHalls(t),usable=Object.keys(M.picks).filter(x=>on.includes(x));if(!usable.length)return toast('이 영화는 스페셜관 상영 일정이 없습니다.');
   if(!usable.includes(k))k=usable.includes(M.main)?M.main:usable[0];
   const el=scr(`<div class="sbbg"></div>${navBar('영화랑 어울리는 특별관 추천')}<div class="spr-sc"><div class="spr"></div><i class="spr-pad"></i></div><div class="spr-bar"><button class="spr-go" data-sprbk>예매하기</button></div>`,'dark pvs air spr-p');
   el.dataset.page='sprec';push(el);wireNav(el);
@@ -4064,7 +4107,7 @@ openPreview=function(t,k){const M=AI_REC[t];if(!M)return _pvDetail(t,k);
       <section class="spr-sec"><h4>이 영화에서 달라지는 점</h4>${M.scenes.slice(0,2).map((S,i)=>S.h[k]?`<div class="spr-scn"><span class="im" style="background-image:url(${PS[i]||''})"></span><div><p>${esc(S.n)}</p><b>${esc(S.h[k][0])}</b><span>${esc(S.h[k][1])}</span></div></div>`:'').join('')}</section>
       ${airReview(t,k)}
       <section class="spr-sec"><h4>${esc(nm)}는 이런 곳</h4><p class="spr-feel">${esc(N.sum||'')}</p>${N.warn?`<p class="spr-warn"><b>알아두세요</b> · ${esc(N.warn)}</p>`:''}<button class="spr-more" data-sprhall="${esc(k)}">관 설명 자세히 보기 ${spnChev}</button></section>
-      ${others.length?`<section class="spr-sec"><h4>다른 관도 추천해요</h4>${others.map(x=>`<button class="spr-alt" data-sprk="${esc(x)}"><span><b>${esc(aiSpNm(x))}</b><small>${esc(M.picks[x].one)}</small></span>${spnChev}</button>`).join('')}</section>`:''}`;
+      ${others.length?`<section class="spr-sec"><h4>다른 관도 추천해요</h4>${others.map(x=>`<button class="spr-alt" data-sprk="${esc(x)}"><span><b>${esc(aiSpNm(x))}</b><small>${esc(M.picks[x].one)}</small></span>${spIc('right','width:18px;height:18px')}</button>`).join('')}</section>`:''}`;
     sc.scrollTop=0;fxMount(box,sc)};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-sprk],[data-sprbk],[data-sprhall]');if(!b||!el.contains(b))return;const d=b.dataset;
     if(d.sprk)return draw(d.sprk);if('sprbk' in d)return spxTheaters(t,k);if(d.sprhall)return spxHall(d.sprhall,{t})});
@@ -4073,8 +4116,9 @@ openPreview=function(t,k){const M=AI_REC[t];if(!M)return _pvDetail(t,k);
 /* ---------- 관 설명(미리 체험) ---------- */
 function spxHall(k,o){o=o||{};const N=SPN[k]||{},nm=aiSpNm(k),fits=Object.keys(AI_REC).filter(t=>AI_REC[t].picks[k]&&aiHalls(t).includes(k));
   const el=scr(`<div class="sbbg"></div>${navBar('스페셜관')}<div class="spr-sc"><div class="spr">${spnHero(k)}
-    <section class="spr-top nopo"><div><h3>${esc(nm)}</h3><p class="spr-bs">${esc(N.feel||'')}</p></div></section>
-    <section class="spr-sec"><h4>이 관은 이런 곳</h4>${(N.stats||[]).length?`<div class="spr-st">${N.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}${(N.diff||[]).map(d=>`<div class="spr-df"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></div>`).join('')}</section>
+    <section class="spr-top nopo"><div><h3>${esc(nm)}</h3><p class="spr-fl">${esc(N.feel||'')}</p></div></section>
+    <section class="spr-sec"><h4>이 관은 이런 곳</h4>${(N.stats||[]).length?`<div class="spr-st">${N.stats.map(s=>`<div>${spIc(s[0])}<b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>`:''}
+      ${(N.diff||[]).map(d=>`<div class="spr-df">${spIc(d[0])}<div><b>${esc(d[1])}</b><span>${esc(d[2])}</span></div></div>`).join('')}</section>
     ${fits.length?`<section class="spr-sec"><h4>이런 영화와 잘 맞아요</h4><div class="spr-pl">${fits.map(t=>`<button data-sprmv="${esc(t)}">${spnPo(t)?`<img src="${spnPo(t)}" alt="">`:'<i></i>'}<span>${esc(t)}</span></button>`).join('')}</div></section>`:''}
     ${N.warn?`<p class="spr-warn">${'<b>알아두세요</b> · '+esc(N.warn)}</p>`:''}</div><i class="spr-pad"></i></div>
     ${o.sheet||o.t?`<div class="spr-bar"><button class="spr-go" data-sprgo>${o.sheet?'이 관 회차 보기':'예매하기'}</button></div>`:''}`,'dark pvs air spr-p');
@@ -4086,24 +4130,46 @@ function spxHall(k,o){o=o||{};const N=SPN[k]||{},nm=aiSpNm(k),fits=Object.keys(A
     if(o.sheet){BK.filter='special';BK.spk=k;return back()}
     spxTheaters(o.t,k)},true)}
 
-/* ---------- 예매 시트 '스페셜': 관 카드 · 한 줄 설명 ---------- */
-{const _rb=renderBK;renderBK=function(){const r=_rb.apply(this,arguments);try{spxSheet()}catch(e){console.warn('spxSheet',e)}return r}}
+/* ---------- 예매 시트 '스페셜': 지금 예매할 수 있는 관만 ---------- */
+// 칩 · 관 카드 기준(링크 시안과 같음): 고른 영화관 · 날짜에 아직 지나지 않고 남은 좌석이 있는 회차. 영화 예매 탭이면 그 영화 회차만. 시간 칩은 보지 않음
+function spxAvail(){const f=BK.slots.filter(Boolean),ths=BK.cmp&&f.length>1?f:(curTheater()?[curTheater()]:[]),has=new Set();
+  ths.forEach(th=>(schedOf(th)[BK.date]||[]).forEach(s=>{if(!s.spl||isPast(BK.date,s.s)||!(s.r>0))return;
+    if(!(s.m===BK.movie||relOK(s.m,D.today)))return;if(BK.tab==='movie'&&BK.movie&&s.m!==BK.movie)return;has.add(s.spl)}));
+  return SPKEYS.filter(k=>has.has(k))}
+{const _rb=renderBK;renderBK=function(){
+  // 영화관을 바꾸면 고른 관은 '전체'로. 고른 관을 지금 예매할 수 없으면(날짜 · 영화를 바꿈) 칩이 사라지므로 '전체'로
+  const th=curTheater();if(spxLastTh!==undefined&&th!==spxLastTh)BK.spk=null;spxLastTh=th;
+  if(BK.filter==='special'&&BK.spk&&!spxAvail().includes(BK.spk))BK.spk=null;
+  const r=_rb.apply(this,arguments);try{spxSheet()}catch(e){console.warn('spxSheet',e)}return r}}
 function spxSheet(){if(BK.filter!=='special')return;const w=sheet.querySelector('.spkw'),stk=sheet.querySelector('.sticky');if(!w||!stk)return;
   const ib=w.querySelector('.spkib');if(ib)ib.remove();
-  const keys=[...w.querySelectorAll('.spkr [data-spk]')].map(b=>b.dataset.spk).filter(Boolean);
+  const keys=spxAvail(),kr=w.querySelector('.spkr');
+  kr.innerHTML=[['','전체'],...keys.map(k=>[k,SPK[k].lb])].map(([k,l])=>`<button data-spk="${k}" class="${(BK.spk||'')===k?'on':''}">${esc(l)}</button>`).join('');
+  const on=kr.querySelector('.on');if(on)kr.scrollLeft=Math.max(0,on.offsetLeft-kr.offsetLeft-150);
   let h='';
   if(!BK.spk){if(keys.length)h=`<div class="spx-mh"><h4>이 영화관에서 볼 수 있는 스페셜관</h4><span>누르면 관 설명</span></div>
-    <div class="spx-ms">${keys.map(k=>`<button class="spx-mi" data-spxhall="${esc(k)}"><i style="background-image:url(${spnImg(k)})"></i><p>${esc(aiSpNm(k))}</p><span>${esc((SPN[k]||{}).feel||'')}</span></button>`).join('')}</div>`}
-  else if(SPN[BK.spk])h=`<button class="spx-sum" data-spxhall="${esc(BK.spk)}"><span>${esc(SPN[BK.spk].sum)}</span><em>자세히 ${spnChev}</em></button>`;
-  if(h)stk.insertAdjacentHTML('afterend',`<div class="spx-blk">${h}</div>`)}
+    <div class="spx-ms">${keys.map(k=>`<button class="spx-mi" data-spxhall="${esc(k)}"><i style="background-image:url(${spnTile(k)})"></i><p>${esc(aiSpNm(k))}</p><span>${esc((SPN[k]||{}).feel||'')}</span></button>`).join('')}</div>`}
+  else if(SPN[BK.spk])h=`<button class="spx-sum" data-spxhall="${esc(BK.spk)}"><span>${esc(SPN[BK.spk].sum)}</span><em>자세히 ${spIc('right','width:13px;height:13px')}</em></button>`;
+  if(h)stk.insertAdjacentHTML('afterend',`<div class="spx-blk">${h}</div>`);
+  // 관을 고르면 목록 아래에 회차 수
+  if(BK.spk){const n=sheet.querySelectorAll('.bk-scroll .card').length;const last=[...sheet.querySelectorAll('.bk-scroll .mv')].pop();
+    if(n&&last)last.insertAdjacentHTML('afterend',`<p class="spx-cnt">${esc(aiSpNm(BK.spk))} 회차만 보는 중 · ${n}회</p>`)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#sheet [data-spxhall]');if(!b)return;e.stopPropagation();const k=b.dataset.spxhall;BKY=sheet.querySelector('.bk-scroll').scrollTop;closeBooking();spxHall(k,{sheet:true})},true);
+
+/* ---------- 겹치는 팀 화면: 스페셜관 정보 시트 → 관 설명 ---------- */
+spInfo=function(k){if(sheet.classList.contains('on')){BKY=sheet.querySelector('.bk-scroll').scrollTop;closeBooking();return spxHall(k,{sheet:true})}spxHall(k)};
 
 /* ---------- 그 밖의 AI 화면 입구 숨김(데이터는 그대로) ---------- */
 aiSugHTML=()=>'';aiParse=()=>null;   // 통합 검색: 상황 문장 제안 · AI 결과
+// 시연: 서울대입구 = 수퍼LED · 광음LED · 리클라이너 · 씨네패밀리 · 씨네커플 회차가 매일 있음(평촌은 리클라이너 관이 있어도 회차가 생기지 않음). 관이 가장 많이 보이는 날로
+const SPX_DEMO='서울대입구';
+function spxDemoSheet(){jumpReset();const th=SPX_DEMO;openBooking({tab:'theater',theater:th});Object.assign(BK,{slots:[th,null,null],active:0,filter:'special',spk:null,hour:null,cmp:false});spxLastTh=th;
+  let best=D.today,n=-1;D.dates.slice(0,4).forEach(d=>{BK.date=d.id;const c=spxAvail().length;if(c>n){n=c;best=d.id}});BK.date=best;renderBK()}
 Object.assign(JUMP,{
+  f12:spxDemoSheet,   // 팀 '스페셜관 탐색 · 비교' 버튼: 정보 시트 대신 F-09 화면으로(2026-12-12 사용자 결정)
   a2(){jumpReset();openPreview('오디세이','SPLEX')},
   a3(){jumpReset();spxTheaters('오디세이','SPLEX')},
-  a4(){jumpReset();openBooking({tab:'theater',theater:D.defaultTheater});BK.slots=['월드타워',null,null];BK.active=0;BK.filter='special';BK.spk=null;renderBK()}});
+  a4:spxDemoSheet});
 
 })();</script>
 </html>
