@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='85ebe060aa';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='71fd2bee42';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1609,8 +1609,9 @@ button.c{padding:0;background:none;cursor:pointer}
 .spx-srt small{font:400 13px var(--num);color:#999}
 .spx-q1{margin:0;padding:14px 20px 4px;font:400 13px/19px var(--kr);color:#EA3F46;letter-spacing:-.3px}
 .spx-rall{display:block;height:38px;margin:4px auto 0;padding:0 18px;border:1px solid #CFCFCF;border-radius:4px;font:400 14px var(--kr);color:#242424;background:#fff}
-.gvsp .gvd{margin:10px 0 6px;padding:0 20px;font:500 13px/18px var(--kr);color:#242424}
 .ptsp-more{margin-left:auto;margin-right:4px;font:400 12px var(--kr);font-style:normal;color:#666;white-space:nowrap}
+.ptg .ptc{display:flex;flex-direction:column;min-width:0}
+.ptg .ptbk{height:32px;margin-top:8px;align-items:center;justify-content:center;border:1px solid #DDD;border-radius:4px;font:400 13.5px/30px var(--kr);color:#242424;letter-spacing:-.3px;text-align:center}
 </style>
 <aside class="side jmp">
 <button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
@@ -2872,7 +2873,7 @@ function openPurpose(k){k=PTOLD[k]||k;k=PTABS.includes(k)?k:PTABS[0];
   el.addEventListener('click',e=>{const b=e.target.closest('[data-ptt],[data-ptmv],[data-ptsp]');if(!b)return;const d=b.dataset;
     if(d.ptsp){PTSP=d.ptsp;const bd=el.querySelector('.ptb'),x=bd.querySelector('.ptspc').scrollLeft;bd.innerHTML=ptBody('스페셜관')+'<div style="height:94px"></div>';bd.querySelector('.ptspc').scrollLeft=x;wireHots(bd);return}
     if(d.ptt){tt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const bd=el.querySelector('.ptb');bd.innerHTML=ptBody(d.ptt)+'<div style="height:94px"></div>';bd.scrollTop=0;wireHots(bd);return}
-    if(d.ptmv){const on=tt.querySelector('.on');if(on&&on.dataset.ptt==='GV·토크')return gvSheet(d.ptmv);return mlOpen(d.ptmv)}})}   // TC-F06-05: GV 탭은 볼 수 있는 영화관 시트
+    if(d.ptmv)return mlOpen(d.ptmv)})}
 // 검색(push): 입력할 때마다 연관 검색어 · 상영 정보 · 영화 · 콘텐츠 · 이벤트 · 영화관. 검색어는 뒤로 갔다 와도 남고, 홈에서 새로 열면 비움
 // 2026-10-25 보강: 연관 검색어(알약, 누르면 그 말로 다시 찾음) · 관련 이벤트(롯데시네마 공식 웹 이벤트 목록 2026-10-25 기준, D.events → 누르면 이벤트 상세)
 let SQ='',SEVX=false;
@@ -4132,17 +4133,21 @@ aiHomeHTML=function(){
 
 /* ---------- 예매 가능한 영화관 시트 ---------- */
 const spxAt=(t,k,th)=>D.dates.map(d=>d.id).filter(dt=>(schedOf(th)[dt]||[]).some(s=>s.m===t&&s.spl===k&&!isPast(dt,s.s)&&s.r>0));
-function spxTheaters(t,k){const host=stack[stack.length-1].el,nm=aiSpNm(k),m=D.movies[t]||{r:'ALL'};
-  const L=spThs(k).map(th=>{const ds=spxAt(t,k,th);if(!ds.length)return null;const s=(schedOf(th)[ds[0]]||[]).find(x=>x.m===t&&x.spl===k);return {th,h:s&&s.h,km:spxKm(th)}}).filter(Boolean)
+// 2026-12-12 사용자: 영화 찾기 탭의 [예매하기]도 같은 시트(탭 조건에 맞는 회차가 있는 영화관). o = {ok 회차 조건, ths 후보, sub 작은 글, cap 안내, row 줄 아래 글, book 고른 뒤}
+function spxThList(t,o){const host=stack[stack.length-1].el,m=D.movies[t]||{r:'ALL'};
+  const L=o.ths.map(th=>{const ds=D.dates.map(d=>d.id).filter(dt=>(schedOf(th)[dt]||[]).some(s=>s.m===t&&o.ok(s)&&!isPast(dt,s.s)&&s.r>0));if(!ds.length)return null;
+    const s=(schedOf(th)[ds[0]]||[]).filter(x=>x.m===t&&o.ok(x)&&!isPast(ds[0],x.s)&&x.r>0).sort((a,b)=>a.s<b.s?-1:1)[0];return {th,ds,s,km:spxKm(th)}}).filter(Boolean)
     .sort((a,b)=>(a.km??9999)-(b.km??9999)||a.th.localeCompare(b.th,'ko'));
   const ov=document.createElement('div');ov.className='spx-ov';
   ov.innerHTML=`<div class="spx-dim" data-spxx></div><div class="spx-pn" role="dialog" aria-label="예매 가능한 영화관"><div class="spx-sh">예매 가능한 영화관<button data-spxx aria-label="닫기">${ico.x||'×'}</button></div>
-    <div class="spx-mv">${spnPo(t)?`<img src="${spnPo(t)}" alt="">`:''}<div><p>${rateBadge(m.r,'spx-rt')}${esc(t)}</p><small>${esc(nm)}로 보기</small></div></div>
-    <p class="spx-cap">이 영화를 ${esc(nm)}에서 상영하는 영화관 · 가까운 순</p>
-    <div class="spx-ls">${L.length?L.map(x=>`<button class="spx-tr" data-spxth="${esc(x.th)}"><div><p>${esc(x.th)}${x.km!=null?` <span>(${x.km.toFixed(1)}KM)</span>`:''}</p><small>${esc(nm)}${x.h?` ${x.h}관`:''}</small></div>${spIc('right','width:20px;height:20px')}</button>`).join(''):`<p class="spx-0">지금 예매할 수 있는 ${esc(nm)} 회차가 없습니다.</p>`}</div></div>`;
+    <div class="spx-mv">${spnPo(t)?`<img src="${spnPo(t)}" alt="">`:''}<div><p>${rateBadge(m.r,'spx-rt')}${esc(t)}</p><small>${esc(o.sub)}</small></div></div>
+    <p class="spx-cap">${esc(o.cap)} · 가까운 순</p>
+    <div class="spx-ls">${L.length?L.map((x,i)=>`<button class="spx-tr" data-spxi="${i}"><div><p>${esc(x.th)}${x.km!=null?` <span>(${x.km.toFixed(1)}KM)</span>`:''}</p><small>${esc(o.row(x))}</small></div>${spIc('right','width:20px;height:20px')}</button>`).join(''):`<p class="spx-0">${esc(o.none)}</p>`}</div></div>`;
   host.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
   const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),320)};
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-spxx],[data-spxth]');if(!b)return;e.stopPropagation();close();if(b.dataset.spxth)setTimeout(()=>spxBook(t,k,b.dataset.spxth),180)})}
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-spxx],[data-spxi]');if(!b)return;e.stopPropagation();close();if(b.dataset.spxi){const x=L[+b.dataset.spxi];setTimeout(()=>o.book(x.th,x.ds),180)}})}
+function spxTheaters(t,k){const nm=aiSpNm(k);
+  spxThList(t,{ok:s=>s.spl===k,ths:spThs(k),sub:`${nm}로 보기`,cap:`이 영화를 ${nm}에서 상영하는 영화관`,row:x=>`${nm}${x.s&&x.s.h?` ${x.s.h}관`:''}`,none:`지금 예매할 수 있는 ${nm} 회차가 없습니다.`,book:th=>spxBook(t,k,th)})}
 // 예매 시트: 영화 예매 · 고른 영화관 한 칸 · 스페셜 · 그 관 칩 · 그 관 회차가 있는 첫 날짜
 let spxLastTh;
 function spxBook(t,k,th){const ds=spxAt(t,k,th);FLOW++;openBooking({movie:t});
@@ -4261,17 +4266,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spxhs],[da
 {const _r=panelReg;panelReg=function(){const h=_r.apply(this,arguments);return String(BK.q||'').trim().length===1?'<p class="spx-q1">두 글자 이상 입력해주세요.</p>'+h:h}}
 {const _t=tresHTML;tresHTML=function(q,L,attr){const h=_t.apply(this,arguments);return attr==='th'&&/검색 결과가 없습니다/.test(h)?h+'<button class="spx-rall" data-spxrall>전체 지역 보기</button>':h}}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-spxrall]');if(!b)return;e.stopPropagation();BK.q='';const p=sheet.querySelector('#pTh'),i=p.querySelector('[data-tq]');i.value='';p.querySelector('[data-tqx]').hidden=true;p.querySelector('[data-tres]').innerHTML=panelReg()},true);
-// TC-F06-05 · 08 · 09 · 10: 'GV·토크' 탭에서 영화를 고르면 볼 수 있는 영화관 시트(그 회차만, 누르면 인원 선택). 닫으면 탭 · 스크롤 그대로
-function gvSheet(t){const m=D.movies[t]||{t},kinds=new Set(),rows=[];
-  THEATERS.forEach(th=>{const L=[];D.dates.forEach(d=>(schedOf(th)[d.id]||[]).forEach(s=>{const c=(s.c||[]).filter(x=>/^(GV|무대)$/.test(x));if(s.m===t&&c.length&&!isPast(d.id,s.s)&&s.r>0){c.forEach(x=>kinds.add(x));L.push(s)}}));if(L.length)rows.push({th,km:spxKm(th),L})});
-  rows.sort((a,b)=>(a.km??999)-(b.km??999));const lb=kinds.has('GV')&&kinds.has('무대')?'GV · 무대인사':kinds.has('무대')?'무대인사':'GV';
-  const body=rows.length?rows.map(r=>{const by={};r.L.forEach(s=>(by[s.dt]=by[s.dt]||[]).push(s));return `<div class="otsr"><div class="otsh"><b>${esc(r.th)}</b>${r.km!=null?`<span class="num">${r.km.toFixed(1)}km</span>`:''}</div>${Object.keys(by).sort().map(dt=>`<p class="gvd">${esc(dShort(dt))}</p><div class="otsc">${by[dt].map(card).join('')}</div>`).join('')}</div>`}).join('')
-    :'<div class="tsr0"><p>지금 예매할 수 있는 영화관이 없습니다.</p></div>';
-  const w=document.createElement('div');w.className='spi otsp gvsp';
-  w.innerHTML=`<div class="in"><div class="hd"><b>${esc(m.t)} ${lb}를 볼 수 있는 영화관</b><small>회차를 선택하면 인원 선택으로 이동합니다.</small><button class="x" data-otx aria-label="닫기">${ico.x}</button></div><div class="otsl">${body}</div></div>`;
-  $('#phone').appendChild(w);void w.offsetWidth;w.classList.add('on');
-  const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),320)};
-  w.addEventListener('click',e=>{if(e.target===w)return close();const b=e.target.closest('button');if(!b)return;if('otx' in b.dataset)return close();if(b.dataset.ses){w.remove();FLOW++;openSession(b.dataset.ses)}})}
+
+// 2026-12-12 사용자: 영화 찾기(관람 목적) — 포스터는 영화 상세, 카드 아래 [예매하기]는 그 탭 조건으로 예매할 수 있는 영화관 시트 → 고르면 영화 예매 탭
+{const _pb=ptBody;ptBody=function(){return _pb.apply(this,arguments).replace(/<button data-ptmv="([^"]*)">([\s\S]*?)<\/button>/g,'<div class="ptc"><button data-ptmv="$1">$2</button><button type="button" class="ptbk" data-ptbk="$1">예매하기</button></div>')}}
+function spxBookMv(t,th,dt){FLOW++;openBooking({movie:t});Object.assign(BK,{tab:'movie',movie:t,slots:[th,null,null],active:0,filter:'all',spk:null,date:dt||D.today,hour:null,cmp:false,panel:null});spxLastTh=th;renderBK()}
+const GVC=s=>(s.c||[]).some(c=>/^(GV|무대)$/.test(c));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ptbk]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.ptbk,pg=b.closest('[data-page="purpose"]'),tab=pg&&pg.querySelector('.pttab .on')?pg.querySelector('.pttab .on').dataset.ptt:'전체';
+  if(tab==='스페셜관'&&PTSP)return spxTheaters(t,PTSP);
+  if(tab==='GV·토크')return spxThList(t,{ok:GVC,ths:THEATERS,sub:'GV · 무대인사 회차',cap:'GV · 무대인사 회차가 있는 영화관',row:x=>`${(x.s.c||[]).includes('GV')?'GV':'무대인사'} · ${dShort(x.ds[0])} ${x.s.s}`,none:'지금 예매할 수 있는 GV · 무대인사 회차가 없습니다.',book:(th,ds)=>spxBookMv(t,th,ds[0])});
+  spxThList(t,{ok:()=>true,ths:THEATERS,sub:tab==='전체'?'전체 회차':tab,cap:'이 영화를 상영하는 영화관',row:x=>`가장 빠른 회차 ${dShort(x.ds[0])} ${x.s.s}`,none:'지금 예매할 수 있는 영화관이 없습니다.',book:(th,ds)=>spxBookMv(t,th,ds[0])})},true);
 
 })();</script>
 </html>
