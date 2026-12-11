@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='8c68b838a4';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='3351fcaa4d';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1031,6 +1031,13 @@ button.c{padding:0;background:none;cursor:pointer}
 .vcr svg.ar{flex:none;margin:0 4px 0 0}
 .vgo{width:100%;height:44px}
 .vsh.chg{padding-bottom:134px}
+/* TC-F07-03 첫 진입 안내 · TC-F07-09 스페셜관 비교에서 예매 */
+.vhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0;padding:9px 14px;border-radius:18px;background:rgba(0,0,0,.66);font:400 13.5px/18px var(--kr);color:#fff;letter-spacing:-.3px;white-space:nowrap;pointer-events:none;transition:opacity .35s}
+.vhint.off{opacity:0}
+.vchg.sp .vcr{display:none}
+.vchg.sp{padding-top:12px;border-top:1px solid #333}
+.vsh.chgs{padding-bottom:100px}
+.vgo.off{background:#B3B3B3;cursor:default}
 
 /* To-Be AI 스페셜관 제안(F-08 – F-11). 롯데시네마 디자인 시스템: 선 1px #E1E1E1 · 카드 r4 그림자 없음 · 빨강은 누를 것 1개와 선택 상태만 · 숫자 Roboto · 모션 .25/.32/.35/.42 */
 .aib{font-style:normal;display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 4px;margin-right:5px;border-radius:3px;background:#eee;color:#595859;font:500 10.5px/1 var(--num);letter-spacing:.2px;vertical-align:1px;flex:none}
@@ -1590,6 +1597,20 @@ button.c{padding:0;background:none;cursor:pointer}
 .cmpbar button{margin-top:10px;height:30px;padding:0 12px;gap:0;border:1px solid #DFDFDF;border-radius:99px;font:400 14px/1 var(--kr);color:#111;letter-spacing:-.3px}
 .cmpbar button svg{display:none}
 .cmpbar button.on{border-color:var(--red);color:var(--red)}
+
+/* 테스트 케이스 반영(2026-12-12) */
+.spx-srh{display:flex;align-items:center;gap:12px;width:calc(100% - 40px);margin:4px 20px 8px;padding:10px;border:1px solid #DDD;border-radius:4px;text-align:left;background:#fff}
+.spx-srh i{flex:none;width:96px;height:50px;border-radius:3px;background:#222 center/cover no-repeat}
+.spx-srh span{flex:1;min-width:0}
+.spx-srh b{display:block;font:500 15px/22px var(--kr);color:#000;letter-spacing:-.3px}
+.spx-srh small{display:block;font:400 13px/19px var(--kr);color:#3D3D3D;letter-spacing:-.3px}
+.spx-srh em{flex:none;display:flex;align-items:center;font:400 12px var(--kr);font-style:normal;color:#242424}
+.spx-srt button{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 20px;border-bottom:1px solid #EEE;font:400 15px var(--kr);color:#000;letter-spacing:-.3px;text-align:left}
+.spx-srt small{font:400 13px var(--num);color:#999}
+.spx-q1{margin:0;padding:14px 20px 4px;font:400 13px/19px var(--kr);color:#EA3F46;letter-spacing:-.3px}
+.spx-rall{display:block;height:38px;margin:4px auto 0;padding:0 18px;border:1px solid #CFCFCF;border-radius:4px;font:400 14px var(--kr);color:#242424;background:#fff}
+.gvsp .gvd{margin:10px 0 6px;padding:0 20px;font:500 13px/18px var(--kr);color:#242424}
+.ptsp-more{margin-left:auto;margin-right:4px;font:400 12px var(--kr);font-style:normal;color:#666;white-space:nowrap}
 </style>
 <aside class="side jmp">
 <button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
@@ -2719,6 +2740,7 @@ function openView(){const s=SES,L=layoutOf(s);if(!L)return toast('이 회차는 
   let mode='seat',cur=SEL[0]||'__c',spk=own.find(lay)||own[0],spCur=null,yaw=0,ax=null;   // ax: 앞뒤로 옮길 때 지킬 가로 위치(누른 좌석 기준)
   const el=scr(`<div class="sbbg"></div>${navBar('좌석 시야')}<div class="vw"><div class="vimg"></div><canvas class="v3c" width="860" height="600" hidden></canvas><div class="vmove"><button data-vr="-1" aria-label="앞 열">${ico.chev.replace('<svg','<svg class="up"')}앞 열</button><button data-vr="1" aria-label="뒤 열">${ico.chev}뒤 열</button></div><p class="vcap">좌석 위치로 계산한 화면이며 실제와 다를 수 있습니다.</p></div><div class="vsh"></div><div class="vchg" hidden><p class="vcr"><span>현재 좌석</span><b class="num" data-a></b><svg class="ar" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15M12 1l4 4-4 4" fill="none" stroke="#ddd" stroke-width="1.3"/></svg><span>바꿀 좌석</span><b class="num" data-b></b></p><button class="btn vgo" data-vgo>이 좌석으로 바꾸기</button></div>`,'dark vwscr');
   push(el);wireNav(el);   // 상태바 · 내비는 좌석 화면과 같게(흰 내비)
+  {const vw0=el.querySelector('.vw');vw0.insertAdjacentHTML('beforeend','<p class="vhint">화면을 끌어서 둘러볼 수 있습니다.</p>');const hn=vw0.querySelector('.vhint'),hide=()=>{hn.classList.add('off');setTimeout(()=>hn.remove(),400)};setTimeout(hide,2600);vw0.addEventListener('pointerdown',hide,{once:true})}   // TC-F07-03
   const sh=el.querySelector('.vsh'),cv=el.querySelector('.v3c'),v3=h3View(cv),cap=el.querySelector('.vcap');
   // 3D 모델이 있으면 캔버스로, 없거나 못 불러오면 계산 그림 그대로
   const show3=(n,yw)=>{if(!n||(mode==='sp'&&(D.spx[spk]||{}).view360))return;const k=LKEY.get(n.L),flip=on=>{cv.hidden=!on;el.querySelector('.vimg').hidden=on;cap.textContent=on?'좌석 배치로 만든 3D 모델이며, 크기 · 높이는 추정이라 실제와 다를 수 있습니다.':'좌석 위치로 계산한 화면이며 실제와 다를 수 있습니다.'};
@@ -2737,7 +2759,7 @@ function openView(){const s=SES,L=layoutOf(s);if(!L)return toast('이 회차는 
       <p class="vinfo">${n?`<b>${esc(S.lb)}</b> · <span class="num">${esc(g.id)}</span> · ${angTxt(g.ang,g)}`:'이 스페셜관은 좌석 배치도가 없습니다.'}</p>${n?`<p class="vlg"><i class="cu"></i>보는 좌석</p>`+vmapHTML(n.L,NONE,[],n.id):''}<div class="vrows">${rows.map(([a,b])=>`<div class="rw"><span>${a}</span><p>${b.includes('<b')?b:esc(b)}</p></div>`).join('')}</div>`}
     const st=sh.scrollTop,mx=sh.querySelector('.vmap')?.scrollLeft;
     el.querySelector('.vimg').innerHTML=g?viewHTML(g,yaw,img):'';el.querySelector('.vmove').hidden=!n;sh.innerHTML=head+body;show3(n,yaw);
-    const cb=el.querySelector('.vchg');cb.hidden=!chg;sh.classList.toggle('chg',!!chg);if(chg){cb.querySelector('[data-a]').textContent=SEL.join(' · ');cb.querySelector('[data-b]').textContent=grp.join(' · ');cb.__g=grp}sh.scrollTop=st;
+    const cb=el.querySelector('.vchg'),spb=mode==='sp'&&!!n;cb.classList.toggle('sp',spb);sh.classList.toggle('chgs',spb);const spOff=spb&&!spxAt(s.m,spk,s.th).length;cb.querySelector('.vgo').classList.toggle('off',spOff);cb.querySelector('.vgo').textContent=spb?(spOff?`이 영화는 ${SPK[spk].lb}에서 상영하지 않습니다`:'이 스페셜관으로 예매하기'):'이 좌석으로 바꾸기';cb.hidden=!chg&&!spb;sh.classList.toggle('chg',!!chg);if(chg){cb.querySelector('[data-a]').textContent=SEL.join(' · ');cb.querySelector('[data-b]').textContent=grp.join(' · ');cb.__g=grp}sh.scrollTop=st;
     const vm=sh.querySelector('.vmap');if(vm){const c=vm.querySelector('i.cu');vm.scrollLeft=mx!=null&&c&&c.offsetLeft>mx+20&&c.offsetLeft<mx+vm.clientWidth-20?mx:(c?c.offsetLeft-vm.clientWidth/2:0)}};
   draw();
   const setId=(id,keep)=>{if(mode==='seat')cur=id;else spCur=id;if(!keep)ax=null;yaw=0;draw()};
@@ -2751,6 +2773,7 @@ function openView(){const s=SES,L=layoutOf(s);if(!L)return toast('이 회차는 
   vw.addEventListener('pointermove',e=>{if(sx==null)return;const k=430/vw.getBoundingClientRect().width;yaw=Math.max(-60,Math.min(60,sy+(e.clientX-sx)*k*.25));const n=now();if(n){el.querySelector('.vimg').innerHTML=viewHTML(seatGeo(n.L,n.id,n.spl),yaw,mode==='sp'?(D.spx[spk]||{}).view360||'':'');show3(n,yaw)}});
   ['pointerup','pointercancel'].forEach(t=>vw.addEventListener(t,()=>{sx=null}));
   el.addEventListener('click',e=>{const b=e.target.closest('[data-vr],[data-vm2],[data-vc],[data-vs],[data-vm],[data-vgo]');if(!b)return;const d=b.dataset;
+    if('vgo' in d&&mode==='sp'){const ds=spxAt(s.m,spk,s.th);if(!ds.length)return;jumpReset();return spxBook(s.m,spk,s.th)}   // TC-F07-09
     if('vgo' in d){const g=el.querySelector('.vchg').__g;if(!g)return;SEL.splice(0,SEL.length,...g);pop();const t=stack[stack.length-1];if(t&&t.el.__paint)t.el.__paint();return toast('좌석이 변경되었습니다.')}
     if(d.vr)return move(+d.vr);
     if('vm2' in d){mode=mode==='seat'?'sp':'seat';yaw=0;ax=null;sh.scrollTop=0;return draw()}
@@ -2835,7 +2858,7 @@ function ptSpBody(){const T=(D.spm||{}).types||{},keys=SPKEYS.filter(x=>(T[x]||[
   if(!keys.length)return `<p class="pt0">해당하는 콘텐츠가 없습니다.</p>`;
   const k=keys.includes(PTSP)?PTSP:keys[0],X=D.spx[k]||{},S=SPK[k],L=T[k].filter(r=>D.movies[r[0]]),dd=(D.spm.dates||[]).map(d=>d.slice(5).replace('-','.'));PTSP=k;
   return `<div class="ptspc">${keys.map(x=>`<button data-ptsp="${x}" class="${x===k?'on':''}">${esc(SPK[x].lb)}</button>`).join('')}</div>
-  <div class="ptsp"><button ${X.sp?`data-go="page:sp_${X.sp}"`:''}><span class="t"><b>${esc(S.lb)}</b><small>${esc(X.intro||'')}</small></span>${X.sp?ico.chev.replace('<svg','<svg class="ar"'):''}</button></div>
+  <div class="ptsp"><button ${X.sp?`data-go="page:sp_${X.sp}"`:''}><span class="t"><b>${esc(S.lb)}</b><small>${esc(X.intro||'')}</small></span>${X.sp?'<em class="ptsp-more">자세히 보기</em>'+ico.chev.replace('<svg','<svg class="ar"'):''}</button></div>
   <p class="ptn"><span class="num">${L.length}</span>편${dd.length?` · 롯데시네마 상영시간표 ${dd[0]}–${dd[dd.length-1]}`:''}</p><div class="ptg">${L.map(([t])=>ptCard(t,`영화관 <span class="num">${spCnt(k,t)}</span>곳`)).join('')}</div>`}
 function ptBody(k){
   if(k==='스페셜관')return ptSpBody();
@@ -2849,7 +2872,7 @@ function openPurpose(k){k=PTOLD[k]||k;k=PTABS.includes(k)?k:PTABS[0];
   el.addEventListener('click',e=>{const b=e.target.closest('[data-ptt],[data-ptmv],[data-ptsp]');if(!b)return;const d=b.dataset;
     if(d.ptsp){PTSP=d.ptsp;const bd=el.querySelector('.ptb'),x=bd.querySelector('.ptspc').scrollLeft;bd.innerHTML=ptBody('스페셜관')+'<div style="height:94px"></div>';bd.querySelector('.ptspc').scrollLeft=x;wireHots(bd);return}
     if(d.ptt){tt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const bd=el.querySelector('.ptb');bd.innerHTML=ptBody(d.ptt)+'<div style="height:94px"></div>';bd.scrollTop=0;wireHots(bd);return}
-    if(d.ptmv)return mlOpen(d.ptmv)})}
+    if(d.ptmv){const on=tt.querySelector('.on');if(on&&on.dataset.ptt==='GV·토크')return gvSheet(d.ptmv);return mlOpen(d.ptmv)}})}   // TC-F06-05: GV 탭은 볼 수 있는 영화관 시트
 // 검색(push): 입력할 때마다 연관 검색어 · 상영 정보 · 영화 · 콘텐츠 · 이벤트 · 영화관. 검색어는 뒤로 갔다 와도 남고, 홈에서 새로 열면 비움
 // 2026-10-25 보강: 연관 검색어(알약, 누르면 그 말로 다시 찾음) · 관련 이벤트(롯데시네마 공식 웹 이벤트 목록 2026-10-25 기준, D.events → 누르면 이벤트 상세)
 let SQ='',SEVX=false;
@@ -3256,7 +3279,7 @@ function aiRecs(p){const L=[];p.days.forEach(d=>(schedOf(p.th)[d]||[]).forEach(s
 const AI_REASON_BY={'큰 화면':{SPLEX:'가장 큰 화면이라 장면 끝까지 몰입돼요'},'체험':{SPLEX:'가장 큰 화면이라 액션 장면이 더 크게 다가와요'},'사운드':{SPLEX:'큰 화면에 맞춘 음향이라 소리도 크게 들려요'},'가족':{SPLEX:'넓은 관이라 가족이 나란히 앉기 좋아요'},'편한 좌석':{SPLEX:'가장 큰 화면을 뒤쪽 좌석에서 편하게 봐요'}};
 const aiWhy=(k,p)=>{for(const lb of p.pLb){const r=(AI_REASON_BY[lb]||{})[k];if(r)return r}return AI_REASON[k||'']||''};
 function aiSearchHTML(p){const R=aiRecs(p);
-  const want=p.pLb.length?p.pref:[],miss=want.length&&R.length&&!R.some(s=>want.includes(s.spl))?want.filter(k=>AI_SP[k]).map(aiSpNm):[];
+  const want=p.pLb.length?p.pref:[],miss=want.length&&R.length&&AI_SP[want[0]]&&!R.some(s=>s.spl===want[0])?[aiSpNm(want[0])]:[];   // TC-F03-20: 가장 바라는 관(첫째)이 없으면 안내
   const pills=[p.dayLb,p.tLb,p.thLb,p.n+'명',...p.pLb,p.mv].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
   const rows=R.map((s,i)=>{const df=aiDiff(s),ad=aiAdult(s);return `<div class="aisr-r${i===0?' best':''}"><div class="aisr-m"><img src="${aiPoster(s.m)}" alt=""><div><b>${esc(s.m)}</b><small>${esc(s.th)} · ${aiDay(s.dt)}</small></div>${i===0?'<span class="aisr-1">AI 추천</span>':''}</div>
     <div class="aisr-g">${card(s)}<div class="aisr-w"><b>${aiSpNm(s.spl)}</b><p>${aiWhy(s.spl,p)}</p><span>${ad?`1인 ${won(ad)}`:''}${df?` · 일반관보다 +${won(df)}`:''}</span></div></div></div>`}).join('');
@@ -4212,6 +4235,43 @@ Object.assign(JUMP,{
   a2(){jumpReset();openPreview('오디세이','SPLEX')},
   a3(){jumpReset();spxTheaters('오디세이','SPLEX')},
   a4:spxDemoSheet});
+
+/* ---------- 테스트 케이스 반영(2026-12-12, 공부방 656:1699) ---------- */
+// TC-F03-09: 스페셜관 이름으로 검색 → 관 소개 · 상영 영화 · 그 관이 있는 영화관(가까운 순)
+const SPX_AL={CHARLOTTE:['샤롯데','charlotte'],SPLEX:['수퍼플렉스','슈퍼플렉스','splex','superplex'],수퍼LED:['수퍼led','슈퍼led','superled'],MX4D:['수퍼mx4d','슈퍼mx4d','mx4d','4d'],
+  광음시네마:['광음시네마','광음'],광음LED:['광음led'],리클라이너:['리클라이너','리클'],cineFamily:['씨네패밀리','cinefamily'],씨네커플:['씨네커플','cinecouple']};
+function spxHallQ(q){const n=String(q||'').toLowerCase().replace(/\s+/g,'').replace(/(관|상영관)$/,'');if(n.length<2)return null;return Object.keys(SPX_AL).find(k=>SPX_AL[k].includes(n))||null}
+function spxHallSearch(k){const nm=aiSpNm(k),N=SPN[k]||{};let ths=spThs(k).map(th=>({th,km:spxKm(th)})).sort((a,b)=>(a.km??999)-(b.km??999));
+  const mv=new Set(),has=new Set();ths.forEach(({th})=>D.dates.slice(0,4).forEach(d=>(schedOf(th)[d.id]||[]).forEach(s=>{if(s.spl===k&&!isPast(d.id,s.s)&&D.movies[s.m]){mv.add(s.m);has.add(th)}})));const M=[...mv];
+  ths=ths.filter(x=>has.has(x.th));   // 자료에 '보유'로만 있고 4일 안에 회차가 없는 곳은 뺌
+  return `<h3 class="srh">스페셜관</h3><button class="spx-srh" data-spxhs="${esc(k)}"><i style="background-image:url(${spnTile(k)})"></i><span><b>${esc(nm)}</b><small>${esc(N.feel||N.sum||'')}</small></span><em>관 설명 ${spIc('right','width:13px;height:13px')}</em></button>
+  ${ths.length?`<h3 class="srh">${esc(nm)} 보유 영화관<span class="num">(${ths.length})</span></h3><div class="spx-srt">${ths.slice(0,8).map(x=>`<button data-spxsth="${esc(x.th)}|${esc(k)}"><span>${esc(x.th)}${x.km!=null?` <small>(${x.km.toFixed(1)}KM)</small>`:''}</span>${spIc('right','width:18px;height:18px')}</button>`).join('')}</div>`:''}
+  ${M.length?`<h3 class="srh">${esc(nm)} 상영 영화<span class="num">(${M.length})</span></h3>${M.slice(0,8).map(t=>srRow(t)).join('')}`:''}`}
+{const _s=searchHTML;searchHTML=function(q){const h=_s.apply(this,arguments),k=spxHallQ(q);if(!k)return h;const sec=spxHallSearch(k);return /검색 결과가 없습니다/.test(h)?sec:sec+h}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-spxhs],[data-spxsth]');if(!b)return;e.stopPropagation();
+  if(b.dataset.spxhs)return spxHall(b.dataset.spxhs);
+  const [th,k]=b.dataset.spxsth.split('|');FLOW++;openBooking({tab:'theater',theater:th});Object.assign(BK,{slots:[th,null,null],active:0,filter:'special',spk:k,hour:null,cmp:false,panel:null});spxLastTh=th;
+  const d0=D.dates.slice(0,8).find(d=>{BK.date=d.id;return spxAvail().includes(k)});BK.date=d0?d0.id:D.today;renderBK()},true);
+// TC-F03-17: 영화관이 없는 역 · 동네 이름은 F-04와 같은 거리 계산으로 가장 가까운 영화관
+{const _p=aiParse;aiParse=function(q){const r=_p.apply(this,arguments);if(!r||!/가까운 영화관/.test(r.thLb||''))return r;const s=String(q||'');
+  const key=Object.keys(PLACES).sort((a,b)=>b.length-a.length).find(x=>s.includes(x));if(!key)return r;const [la,lo,from]=PLACES[key];
+  const nr=THEATERS.filter(t=>D.tarea[t]&&D.tarea[t].lat).map(t=>[t,kmAt(la,lo,t)]).sort((a,b)=>a[1]-b[1])[0];if(!nr||nr[1]>20)return r;
+  return Object.assign(r,{th:nr[0],thLb:`${nr[0]}(${from} 근처)`})}}
+// TC-F04-03 · 08: 영화관 선택 검색 — 한 글자면 안내, 결과가 없으면 [전체 지역 보기]
+{const _r=panelReg;panelReg=function(){const h=_r.apply(this,arguments);return String(BK.q||'').trim().length===1?'<p class="spx-q1">두 글자 이상 입력해주세요.</p>'+h:h}}
+{const _t=tresHTML;tresHTML=function(q,L,attr){const h=_t.apply(this,arguments);return attr==='th'&&/검색 결과가 없습니다/.test(h)?h+'<button class="spx-rall" data-spxrall>전체 지역 보기</button>':h}}
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-spxrall]');if(!b)return;e.stopPropagation();BK.q='';const p=sheet.querySelector('#pTh'),i=p.querySelector('[data-tq]');i.value='';p.querySelector('[data-tqx]').hidden=true;p.querySelector('[data-tres]').innerHTML=panelReg()},true);
+// TC-F06-05 · 08 · 09 · 10: 'GV·토크' 탭에서 영화를 고르면 볼 수 있는 영화관 시트(그 회차만, 누르면 인원 선택). 닫으면 탭 · 스크롤 그대로
+function gvSheet(t){const m=D.movies[t]||{t},kinds=new Set(),rows=[];
+  THEATERS.forEach(th=>{const L=[];D.dates.forEach(d=>(schedOf(th)[d.id]||[]).forEach(s=>{const c=(s.c||[]).filter(x=>/^(GV|무대)$/.test(x));if(s.m===t&&c.length&&!isPast(d.id,s.s)&&s.r>0){c.forEach(x=>kinds.add(x));L.push(s)}}));if(L.length)rows.push({th,km:spxKm(th),L})});
+  rows.sort((a,b)=>(a.km??999)-(b.km??999));const lb=kinds.has('GV')&&kinds.has('무대')?'GV · 무대인사':kinds.has('무대')?'무대인사':'GV';
+  const body=rows.length?rows.map(r=>{const by={};r.L.forEach(s=>(by[s.dt]=by[s.dt]||[]).push(s));return `<div class="otsr"><div class="otsh"><b>${esc(r.th)}</b>${r.km!=null?`<span class="num">${r.km.toFixed(1)}km</span>`:''}</div>${Object.keys(by).sort().map(dt=>`<p class="gvd">${esc(dShort(dt))}</p><div class="otsc">${by[dt].map(card).join('')}</div>`).join('')}</div>`}).join('')
+    :'<div class="tsr0"><p>지금 예매할 수 있는 영화관이 없습니다.</p></div>';
+  const w=document.createElement('div');w.className='spi otsp gvsp';
+  w.innerHTML=`<div class="in"><div class="hd"><b>${esc(m.t)} ${lb}를 볼 수 있는 영화관</b><small>회차를 선택하면 인원 선택으로 이동합니다.</small><button class="x" data-otx aria-label="닫기">${ico.x}</button></div><div class="otsl">${body}</div></div>`;
+  $('#phone').appendChild(w);void w.offsetWidth;w.classList.add('on');
+  const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),320)};
+  w.addEventListener('click',e=>{if(e.target===w)return close();const b=e.target.closest('button');if(!b)return;if('otx' in b.dataset)return close();if(b.dataset.ses){w.remove();FLOW++;openSession(b.dataset.ses)}})}
 
 })();</script>
 </html>
