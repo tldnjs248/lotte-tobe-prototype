@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='e73c59c4e9';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='368eb9e9be';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1699,19 +1699,21 @@ button.c{padding:0;background:none;cursor:pointer}
 .spr-ph2{display:flex;gap:6px;margin:16px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}
 .spr-ph2::-webkit-scrollbar{display:none}
 .spr-ph2 i{flex:none;width:170px;height:112px;border-radius:4px;background:#1F2021 center/cover no-repeat}
+/* 2026-12-12 옆 기능 바로가기 머리 */
+.side.jmp .jmh0{margin:0 0 2px;font:500 12px/1.4 var(--kr);color:#6f6a64;letter-spacing:-.2px}
 </style>
 <aside class="side jmp">
-<button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
-<button data-jump="f3"><small>F-03</small><b>통합 검색(홈)</b></button>
-<button data-jump="f4"><small>F-04</small><b>예매 과정 중 지역 기반 영화관 탐색</b></button>
-<button data-jump="f5"><small>F-05</small><b>복수 영화관 비교</b></button>
+<p class="jmh0">기능 바로가기 · 기능정의서 기준</p>
+<button data-jump="f1"><small>F-01</small><b>특별관 - 스페셜관 칩</b></button>
+<button data-jump="f2"><small>F-02</small><b>특별관 상세 확인</b></button>
+<button data-jump="f3"><small>F-03</small><b>통합 검색</b></button>
+<button data-jump="f4"><small>F-04</small><b>지역 기반 영화관 탐색</b></button>
+<button data-jump="f41"><small>F-04-1</small><b>복수 영화관 비교</b></button>
+<button data-jump="f5o"><small>F-05</small><b>같은 조건으로 다른 영화관 보기</b></button>
 <button data-jump="f6"><small>F-06</small><b>관람 목적별 탐색</b></button>
-<button data-jump="f7"><small>F-07</small><b>스페셜관 좌석 시야 확인 · 비교</b></button>
-<p class="jmh">스페셜관 기능 (새 기능)</p>
-<button data-jump="a1"><small>F-08</small><b>홈 · 영화에 맞는 특별한 경험</b></button>
-<button data-jump="a2"><small>F-08</small><b>영화랑 어울리는 특별관 추천</b></button>
-<button data-jump="a3"><small>F-08</small><b>예매 가능한 영화관 → 영화 예매</b></button>
-<button data-jump="a4"><small>F-09</small><b>예매 시트 · 스페셜관 카드 · 관 설명</b></button>
+<button data-jump="f7"><small>F-07</small><b>특별관 좌석 시야 확인 · 비교</b></button>
+<button data-jump="f8"><small>F-08</small><b>홈 영화-특별관 매치 추천</b></button>
+<button data-jump="f9"><small>F-09</small><b>특별관 미리 체험</b></button>
 </aside>
 
 <div id="phone"><div id="stage"></div><div id="dim"></div><div class="sheet" id="sheet"></div><div id="sb"><span>13:08</span><span class="r"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx="1" fill="currentColor" opacity=".35"/></svg>LTE<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".4"/></svg></span></div><div id="island"></div><div id="homebar"></div><div id="toast"></div></div>
@@ -4457,11 +4459,17 @@ const SPX_DEMO='평촌(범계역)';   // 2026-12-12 사용자 결정: 예매 시
 const spxBr12=t=>{t=String(t||'');if(t.length<12)return esc(t);const i=t.lastIndexOf(' ',12);return i>0?esc(t.slice(0,i))+'<br>'+esc(t.slice(i+1)):esc(t)};
 function spxDemoSheet(){jumpReset();const th=SPX_DEMO;openBooking({tab:'theater',theater:th});Object.assign(BK,{slots:[th,null,null],active:0,filter:'special',spk:null,hour:null,cmp:false});spxLastTh=th;
   let best=D.today,n=-1;D.dates.slice(0,4).forEach(d=>{BK.date=d.id;const c=spxAvail().length;if(c>n){n=c;best=d.id}});BK.date=best;renderBK()}
+// 2026-12-12 사용자: 옆 기능 바로가기 = 기능정의서(피그마 프로젝트매니징 '제출용' 기능 구체화 장) 번호 · 이름 그대로, 특별관 기능도 한 목록에 기능 하나당 버튼 하나
+// F-01 예매 시트 스페셜관 칩 · 관 카드 / F-02 메뉴 > 스페셜관 > 샤롯데 소개(상영 중인 영화관 → 예매) / F-04-1 나란히 보기 / F-05 좌석 화면 '같은 조건으로 다른 영화관 보기'
+// F-08 홈 매치 추천 카드(→ 추천 이유 → 예매) / F-09 예매 시트 관 카드 → 관 설명(특징 영상 체험)
 Object.assign(JUMP,{
-  f12:spxDemoSheet,   // 팀 '스페셜관 탐색 · 비교' 버튼: 정보 시트 대신 F-09 화면으로(2026-12-12 사용자 결정)
-  a2(){jumpReset();openPreview('오디세이','SPLEX')},
-  a3(){jumpReset();spxTheaters('오디세이','SPLEX')},
-  a4:spxDemoSheet});
+  f1:spxDemoSheet,
+  f2(){jumpReset();openPage('sp_'+D.spx.CHARLOTTE.sp)},
+  f41:JUMP.f5,
+  f5o(){jumpReset();const L0=schedOf('월드타워')[jDay()]||[],s=L0.find(x=>x.spl==='SPLEX'&&layoutOf(x))||L0.find(x=>layoutOf(x));if(!s)return;
+    SES=s;FLOW++;Object.keys(PEOPLE).forEach(k=>PEOPLE[k]=0);PEOPLE['성인']=1;openSeat();setTimeout(otherTheaters,450)},
+  f8:JUMP.a1,
+  f9(){spxDemoSheet();if(spxAvail().includes('SPLEX')){BK.spk='SPLEX';renderBK()}setTimeout(()=>{const b=sheet.querySelector('[data-spxhall]');if(b)b.click()},700)}});
 
 /* ---------- 테스트 케이스 반영(2026-12-12, 공부방 656:1699) ---------- */
 // TC-F03-09: 스페셜관 이름으로 검색 → 관 소개 · 상영 영화 · 그 관이 있는 영화관(가까운 순)
