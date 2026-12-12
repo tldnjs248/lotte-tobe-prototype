@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='b945918386';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='e73c59c4e9';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1661,6 +1661,44 @@ button.c{padding:0;background:none;cursor:pointer}
 .vfront{position:absolute;right:12px;top:12px;z-index:2;height:30px;padding:0 12px;border:1px solid #5a5a5a;border-radius:15px;background:rgba(20,20,20,.72);font:400 13.5px/1 var(--kr);color:#e6e6e6;letter-spacing:-.3px}
 /* 2026-12-12 사용자: 좌석 시야 화면 위 안내 문구(3D 모델 · 추정) 삭제 */
 .vw .vcap{display:none!important}
+/* 2026-12-12 사용자 결정 — 홈 카드 시안 v2 A안: 그림 위 관 로고, '○○로 보는 영화' 제목, 보조 문장 · 관 칩 · 예고편 표시 지움 */
+.spx-rh{padding-top:24px}
+.spx-recs{padding-top:16px}
+.spx-c .aip-lb{display:none}
+.spx-lg{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;height:26px;padding:0 6px;border-radius:3px;background:#fff}
+.spx-lg img{display:block;height:20px;width:auto}
+.spx-lg.tx{padding:0 8px;font:500 13px/26px var(--kr);color:#000;letter-spacing:-.3px}
+.spx-bs{font-weight:400;color:#999}
+.spx-hn{flex:none;font:500 16px/24px var(--kr);color:#000;letter-spacing:-.3px;white-space:nowrap}
+/* 2026-12-12 사용자 결정 — 추천 화면 시안 v2 B안(장면 그림 위 결론 · 넘기는 이유 카드) + 관람평은 큰 숫자 + 1개 */
+.spr-hero{position:relative;height:340px;margin:0 -20px;background:#111 center/cover no-repeat}
+.spr-hero>i{position:absolute;inset:0;background:linear-gradient(rgba(5,7,8,0) 20%,rgba(5,7,8,.6) 55%,#050708)}
+.spr-hero>div{position:absolute;left:20px;right:20px;bottom:0}
+.spr-lb{display:flex;align-items:center;gap:6px;font:400 12px/17px var(--kr);color:#ddd;letter-spacing:-.2px}
+.spr-lb:before{content:'';width:5px;height:5px;border-radius:50%;background:#EA3F46}
+.spr-hero h3{margin-top:6px!important;font:500 24px/32px var(--kr);letter-spacing:-.5px;color:#fff}
+.spr-hero .spr-one{margin-top:10px!important;color:#ddd}
+.spr-sub{margin-top:-8px!important;font:400 13.5px/20px var(--kr);color:#888;letter-spacing:-.3px}
+.spr-sw{display:flex;gap:10px;margin:20px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.spr-sw::-webkit-scrollbar{display:none}
+.spr-cd{flex:none;width:300px;padding-bottom:16px;border-radius:4px;background:#1F2021;overflow:hidden;scroll-snap-align:start}
+.spr-cd .im{position:relative;display:block;height:169px;background:#111 center/cover no-repeat}
+.spr-cd .im em{position:absolute;right:10px;top:10px;padding:0 8px;border-radius:10px;background:rgba(0,0,0,.6);font:400 12px/20px Roboto,var(--kr);font-style:normal;color:#ddd}
+.spr-cd p{margin-top:12px!important;padding:0 16px;font:400 12px/17px var(--kr);color:#888}
+.spr-cd b{display:block;margin-top:2px;padding:0 16px;font:500 16px/24px var(--kr);color:#fff;letter-spacing:-.3px}
+.spr-cd>span:last-child{display:block;margin-top:4px;padding:0 16px;font:400 14px/21px var(--kr);color:#bbb;letter-spacing:-.3px}
+.spr-dots{display:flex;gap:4px;justify-content:center;margin-top:14px}
+.spr-dots i{width:6px;height:6px;border-radius:3px;background:#333;transition:width .2s}
+.spr-dots i.on{width:16px;background:#fff}
+.spr-stat{display:flex;align-items:flex-end;gap:8px}
+.spr-stat b{font:500 44px/48px Roboto,var(--kr);color:#fff}
+.spr-stat span{padding-bottom:4px;font:400 14px/21px var(--kr);color:#ddd;letter-spacing:-.3px}
+.spr-rv blockquote{margin:12px 0 0;padding:12px 14px;border-radius:4px;background:#1F2021;font:400 14px/21px var(--kr);color:#ddd;letter-spacing:-.3px}
+.spr-hl .fx,.spr-hl .spr-ph{margin-top:16px;padding:0}
+.spr-hl .fx h4,.spr-hl .spr-ph h4{display:none}
+.spr-ph2{display:flex;gap:6px;margin:16px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.spr-ph2::-webkit-scrollbar{display:none}
+.spr-ph2 i{flex:none;width:170px;height:112px;border-radius:4px;background:#1F2021 center/cover no-repeat}
 </style>
 <aside class="side jmp">
 <button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
@@ -4204,9 +4242,9 @@ function fxMount(root,scr){root.querySelectorAll('.fx:not([data-on])').forEach(e
 
 /* ==========================================================================
    스페셜관 기능 합본(2026-12-12, 같은 날 2차) — 시안 프로토타입(특별관프로토타입 v0.5)을 To-Be에 옮김
-   - 홈 '영화에 맞는 특별한 경험' 카드: aiHomeHTML을 덮어씀(링크 시안 카드 그대로: 300 폭 · 예고편 169 · 자세히 보기 / 예매하기)
+   - 홈 '스페셜관에서 보면 더 좋은 영화' 카드: aiHomeHTML을 덮어씀(300 폭 · 예고편 169 위 관 로고 · '○○로 보는 영화' · 추천 이유 보기 / 예매하기)
    - 추천 상세 '영화랑 어울리는 특별관 추천': openPreview를 덮어씀
-       특징 영상(ai_fx) → ○○로 보면 → 이 영화에서 달라지는 점 2개 → 관람객은 이렇게 말했어요(airReview) → ○○는 이런 곳 → 다른 관도 추천해요
+       장면 그림 위 결론 → ○○라서 달라지는 장면(이유 카드 3장, 옆으로 넘김) → 관람객도 그렇게 말했어요 → ○○는 이런 곳(특징 영상 · 관 사진) → 다른 관도 추천해요
    - 예매 가능한 영화관 시트 → 예매 시트(영화 예매 · 고른 영화관 · 스페셜 · 그 관 칩)
    - 예매 시트 '스페셜': 지금 예매할 수 있는 관만 칩 · 관 카드(로고 이미지) · 관을 고르면 한 줄 설명 · 회차 수 줄
    - 겹치는 팀 화면: 스페셜관 정보 시트(spInfo, 관끼리 비교 포함)는 내 관 설명 화면으로 바꿈(2026-12-12 사용자 결정)
@@ -4252,6 +4290,7 @@ const SPTILE={SPLEX:'splex',광음시네마:'gw',MX4D:'mx4d',CHARLOTTE:'charlott
 const spnImg=k=>{const m=typeof SPI_IMG!=='undefined'?SPI_IMG:window.SPI_IMG;return (m&&m[k])||''};
 const spnTile=k=>SPTILE[k]?`assets/sp_tile/${SPTILE[k]}.jpg`:spnImg(k);
 const spnPo=t=>{const m=D.movies[t]||{};return m.p||m.th||''};
+const spxJo=(w,a,b)=>{const c=(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;if(c<0||c>11171)return b;const f=c%28;return !f||(a==='으로'&&f===8)?b:a};
 const spnChev=spIc('right','width:16px;height:16px');
 // 3D 영상이 없는 관(광음LED · 씨네커플)은 같은 자리에 관 사진
 const spnHero=k=>fxHTML(k)||`<section class="fx spr-ph"><h4>${esc(aiSpNm(k))}의 특징</h4><div class="fx-vw" style="background:#111 url(${k==='씨네커플'?'assets/sp_tile/couple_hero.jpg':spnImg(k)}) center/cover no-repeat"></div></section>`;
@@ -4260,14 +4299,17 @@ const SPX_ME='평촌(범계역)';
 const spxKm=th=>{if(NEARKM[th])return parseFloat(NEARKM[th]);const k=kmTo(SPX_ME,th);return k<900?k+parseFloat(NEARKM[SPX_ME]||0):null};
 
 /* ---------- 홈 카드 ---------- */
+// 2026-12-12 사용자 결정(홈카드 시안 v2 A안): 스페셜관이 먼저 읽히게 — 그림 위 관 로고, 제목 '○○로 보는 영화', 보조 문장 · 관 칩 · 예고편 표시 지움
+const SPX_LOGO={SPLEX:'assets/logo_splex.png',CHARLOTTE:'assets/logo_charlotte.png','광음시네마':'assets/logo_gwangeum.png',cineFamily:'assets/logo_cinefamily.png'};
+const spxLogo=k=>`<span class="spx-lg${SPX_LOGO[k]?'':' tx'}">${SPX_LOGO[k]?`<img src="${SPX_LOGO[k]}" alt="${esc(aiSpNm(k))}">`:esc(aiSpNm(k))}</span>`;
 aiHomeHTML=function(){
-  const cards=AI_PICKS.map(p=>{const M=AI_REC[p.t];if(!M||!M.picks[p.k]||!aiHalls(p.t).includes(p.k))return '';const m=D.movies[p.t]||{r:'ALL'},B=airBasis(p.t,p.k),v=`${esc(p.t)}|${p.k}`;
-    return `<article class="aic spx-c" data-aipv="${v}" role="button" tabindex="0" aria-label="${esc(p.t)} ${aiSpNm(p.k)} 자세히 보기">
-      <div class="aip">${aiCardImg(p.t)}<span class="spx-mute">${spIc('mute','width:16px;height:16px')}</span><span class="spx-pg"><i></i></span></div>
-      <div class="spx-bd"><p class="spx-bs">${B.label} 추천</p><div class="spx-ttl">${rateBadge(m.r,'spx-rt')}<b>${esc(p.t.split(':')[0])}</b><span class="spx-hc">${aiSpNm(p.k)}</span></div>
+  const cards=AI_PICKS.map(p=>{const M=AI_REC[p.t];if(!M||!M.picks[p.k]||!aiHalls(p.t).includes(p.k))return '';const m=D.movies[p.t]||{r:'ALL'},B=airBasis(p.t,p.k),v=`${esc(p.t)}|${p.k}`,nm=aiSpNm(p.k);
+    return `<article class="aic spx-c" data-aipv="${v}" role="button" tabindex="0" aria-label="${esc(nm)}로 보는 ${esc(p.t)} 추천 이유 보기">
+      <div class="aip">${aiCardImg(p.t)}${spxLogo(p.k)}<span class="spx-mute">${spIc('mute','width:16px;height:16px')}</span><span class="spx-pg"><i></i></span></div>
+      <div class="spx-bd"><p class="spx-bs">${B.label} 추천</p><div class="spx-ttl"><span class="spx-hn">${esc(nm)}${spxJo(nm,'으로','로')} 보는</span>${rateBadge(m.r,'spx-rt')}<b>${esc(p.t.split(':')[0])}</b></div>
         <p class="spx-one">${esc(M.picks[p.k].one)}</p>
-        <div class="spx-bt"><button type="button" class="spx-ob" data-aipv="${v}">자세히 보기</button><button type="button" class="spx-ob" data-spxbk="${v}">예매하기</button></div></div></article>`}).join('');
-  return `<div class="aih spx-h" style="top:${AI_AT}px;height:${AI_H}px"><div class="spx-rh"><h3>영화에 맞는 특별한 경험</h3><p>관람평과 영화 정보로 골랐어요</p></div>
+        <div class="spx-bt"><button type="button" class="spx-ob" data-aipv="${v}">추천 이유 보기</button><button type="button" class="spx-ob" data-spxbk="${v}">예매하기</button></div></div></article>`}).join('');
+  return `<div class="aih spx-h" style="top:${AI_AT}px;height:${AI_H}px"><div class="spx-rh"><h3>스페셜관에서 보면 더 좋은 영화</h3></div>
     <div class="aicar spx-recs">${cards}<i class="aic-end"></i></div></div>`};
 
 /* ---------- 예매 가능한 영화관 시트 ---------- */
@@ -4295,21 +4337,51 @@ function spxBook(t,k,th){const ds=spxAt(t,k,th);FLOW++;openBooking({movie:t});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-spxbk]');if(!b)return;e.preventDefault();e.stopPropagation();const [t,k]=b.dataset.spxbk.split('|');spxTheaters(t,k)},true);
 
 /* ---------- 추천 상세: 영화랑 어울리는 특별관 추천 ---------- */
+// 2026-12-12 사용자 결정(추천 화면 시안 v2 B안): 장면 그림 위 결론 → 이유 카드(옆으로 넘김) → 관람객도 그렇게 말했어요(큰 숫자 + 관람평 1개) → ○○는 이런 곳(특징 영상 · 관 사진) → 다른 관
+// 이유 카드 문구: [느끼는 것(16자 안, -요), 관 장비 + 이 장면에서 생기는 일]. 장비 이름 · 숫자는 AI_REC 장면 데이터와 공식 소개에 있는 것만
+const SPR_RC={
+ '오디세이':{SPLEX:[['바다가 시야 끝까지 펼쳐져요','가로 34m 휘어진 화면이 양옆을 감싸 수평선이 끊기지 않아요'],['파도가 눈앞까지 밀려와요','객석 쪽으로 휘어진 화면이라 파도가 화면 끝까지 이어져요'],['어둠 속 불길이 또렷해요','4K 레이저 영사기 2대가 밝게 비춰 어두운 장면도 선명해요']],
+  '광음시네마':[['바다의 낮은 울림이 들려요','초저음 우퍼 스피커가 조용한 장면의 낮은 소리까지 전해요'],['파도 소리가 가슴을 때려요','몸으로 오는 저음이라 파도가 배를 치는 소리가 의자까지 와요'],['불길이 묵직하게 터져요','초저음 우퍼 스피커가 불길이 터지는 소리를 낮고 크게 전해요']],
+  MX4D:[['바닷바람이 얼굴에 닿아요','장면에 맞춰 바람 효과가 불어와 바다 앞에 선 듯해요'],['배에 탄 것처럼 흔들려요','파도에 맞춰 좌석이 흔들리고 물이 튀어요'],['불길 앞 긴박함이 커져요','불길이 치솟을 때 좌석이 함께 흔들려요']],
+  CHARLOTTE:[['긴 바다 장면도 편해요','전동 리클라이너로 등받이를 젖히고 편하게 봐요'],['폭풍 장면에 빠져들어요','2인 칸막이 좌석이라 옆자리에 덜 신경 쓰여요'],['172분이 덜 길게 느껴져요','전동 리클라이너로 자세를 바꿔 가며 끝까지 편하게 봐요']]},
+ '웨일폴: 고래에 먹힌 남자':{MX4D:[['바다가 나를 덮쳐요','장면에 맞춰 좌석이 흔들리고 물이 튀어요'],['갇힌 느낌이 커져요','좌석이 함께 기울어 고래 뱃속에 있는 듯해요'],['물방울이 얼굴에 튀어요','물 효과가 가까이에서 터져 위기 한가운데 있는 듯해요']],
+  CHARLOTTE:[['긴장되는 장면에 집중해요','전동 리클라이너에 몸을 기대고 편하게 봐요'],['어두운 장면을 조용히 봐요','2인 칸막이 좌석이라 주변에 덜 방해받아요'],['긴장이 이어져도 편해요','넓은 좌석에 기대어 끝까지 편하게 봐요']]},
+ '스트리트 파이터':{'광음시네마':[['함성이 가슴까지 울려요','초저음 우퍼 스피커가 관중 함성과 음악을 크게 전해요'],['주먹 소리가 의자까지 울려요','몸으로 오는 저음이 때리고 부딪치는 소리를 전해요'],['필살기가 몸에 부딪쳐요','초저음 우퍼 스피커가 터지는 순간의 저음을 묵직하게 전해요']],
+  SPLEX:[['경기장이 시야 가득 펼쳐져요','휘어진 초대형 화면에 링과 관중석이 함께 담겨요'],['빠른 발차기가 크게 보여요','휘어진 초대형 화면이라 빠른 동작도 놓치지 않아요'],['빛이 화면 전체를 채워요','휘어진 초대형 화면 끝까지 필살기 빛이 번져요']],
+  MX4D:[['경기장 열기가 의자로 와요','함성이 터질 때 좌석이 울려 분위기가 살아나요'],['맞는 순간 등이 울려요','등받이 타격 효과로 싸움 한가운데 있는 듯해요'],['필살기 위력이 느껴져요','폭발과 함께 좌석이 흔들리고 바람이 불어와요']],
+  CHARLOTTE:[['화려한 경기를 편하게 봐요','전동 리클라이너에 기대어 경기 장면을 즐겨요'],['빠른 격투에 집중해요','2인 칸막이 좌석이라 주변에 덜 방해받아요'],['마지막 한 방까지 편해요','넓은 좌석에서 편한 자세로 끝까지 봐요']]},
+ '실낙원':{CHARLOTTE:[['작은 기척에 집중해요','2인 칸막이 좌석이라 주변이 덜 보여 화면에 집중돼요'],['표정의 떨림을 따라가요','전동 리클라이너에 기대어 작은 변화까지 봐요'],['어둠 속 긴장이 이어져요','32석의 작은 관이라 조용한 분위기가 끝까지 가요']],
+  SPLEX:[['작은 움직임이 크게 보여요','휘어진 초대형 화면이라 뒤의 아이까지 또렷해요'],['눈가의 떨림까지 보여요','휘어진 초대형 화면에 표정이 크게 담겨요'],['깊은 갱도가 눈앞에 이어져요','휘어진 초대형 화면 가득 갱도가 펼쳐져요']]}};
+// 이런 곳 아래 관 사진(assets/pv 관 사진)
+const SPR_PH={SPLEX:['card_scale','card_sound','card_zones'],MX4D:['card_motion','card_fx','card_theatre_fx'],'광음시네마':['card_speakers','card_sound'],CHARLOTTE:['card_recline_a','card_plan','card_bell']};
+// 관람객도 그렇게 말했어요: 큰 숫자(관람평 근거 주제, 아니면 가장 많이 말한 주제) + 관람평 1개(이 관을 말한 15자 이상 글 중 같은 주제 낱말이 있는 것 먼저)
+const SPR_KW={screen:/화면|스크린|장면|영상/,sound:/사운드|소리|음향|음악|저음|타격/,effect:/4D|포디|움직|의자|물/i,immersion:/몰입|시간/,seat:/좌석|의자|편/};
+function sprReview(t,k){const R=airRv(t);if(!R||!R.analyzed)return '';const rv=airBasis(t,k).rv,C=R.counts||{},Q=R.quotes||{},th=AI_REC[t].picks[k].theme,
+    keys=['screen','sound','immersion','effect','seat'].filter(x=>C[x]>0).sort((a,b)=>C[b]-C[a]),on=rv&&C[th]?th:keys.find(x=>(Q[x]||[]).length);if(!on)return '';
+  const L=q=>q.replace(/\s/g,'').length>=15,hall=(Q.hall||[]).filter(q=>AIR_HALLRE[k]&&AIR_HALLRE[k].test(q)&&L(q)),own=(Q[on]||[]).filter(L),kw=SPR_KW[on],
+    q=hall.find(x=>kw&&kw.test(x))||own[0]||hall[0]||(Q[on]||[])[0]||'';
+  return `<section class="spr-sec spr-rv" aria-label="관람평"><h4>관람객도 그렇게 말했어요</h4><div class="spr-stat"><b>${C[on]}</b><span>개 관람평이<br>${AIR_OBJ[on]} 좋게 말했어요</span></div>${q?`<blockquote>“${esc(q)}”</blockquote>`:''}</section>`}
 openPreview=function(t,k){const M=AI_REC[t];if(!M)return _pvDetail(t,k);
   const on=aiHalls(t),usable=Object.keys(M.picks).filter(x=>on.includes(x));if(!usable.length)return toast('이 영화는 스페셜관 상영 일정이 없습니다.');
   if(!usable.includes(k))k=usable.includes(M.main)?M.main:usable[0];
   const el=scr(`<div class="sbbg"></div>${navBar('영화랑 어울리는 특별관 추천')}<div class="spr-sc"><div class="spr"></div><i class="spr-pad"></i></div><div class="spr-bar"><button class="spr-go" data-sprbk>예매하기</button></div>`,'dark pvs air spr-p');
   el.dataset.page='sprec';push(el);wireNav(el);
   const sc=el.querySelector('.spr-sc'),box=el.querySelector('.spr');
-  const draw=nk=>{k=nk;const p=M.picks[k],nm=aiSpNm(k),B=airBasis(t,k),m=D.movies[t]||{r:'ALL'},PS=(window.AI_SC_P||{})[M.code]||[],N=SPN[k]||{},others=usable.filter(x=>x!==k);
-    box.innerHTML=`${spnHero(k)}
-      <section class="spr-top">${spnPo(t)?`<img src="${spnPo(t)}" alt="">`:''}<div><p class="spr-mv">${rateBadge(m.r,'spx-rt')}${esc(t)}</p><h3>${esc(nm)}로 보면</h3><p class="spr-bs">${B.label} 추천 · ${esc(p.why)}</p></div></section>
-      <p class="spr-one">${esc(p.one)}</p>
-      <section class="spr-sec"><h4>이 영화에서 달라지는 점</h4>${M.scenes.slice(0,2).map((S,i)=>S.h[k]?`<div class="spr-scn"><span class="im" style="background-image:url(${PS[i]||''})"></span><div><p>${esc(S.n)}</p><b>${esc(S.h[k][0])}</b><span>${esc(S.h[k][1])}</span></div></div>`:'').join('')}</section>
-      ${airReview(t,k)}
-      <section class="spr-sec"><h4>${esc(nm)}는 이런 곳</h4><p class="spr-feel">${esc(N.sum||'')}</p>${N.warn?`<p class="spr-warn"><b>알아두세요</b> · ${esc(N.warn)}</p>`:''}<button class="spr-more" data-sprhall="${esc(k)}">관 설명 자세히 보기 ${spnChev}</button></section>
+  const draw=nk=>{k=nk;const p=M.picks[k],nm=aiSpNm(k),B=airBasis(t,k),PS=(window.AI_SC_P||{})[M.code]||[],N=SPN[k]||{},others=usable.filter(x=>x!==k),tt=t.split(':')[0],
+      RC=M.scenes.map((S,i)=>{const c=((SPR_RC[t]||{})[k]||[])[i];return S.h[k]?{n:S.n,h:c?c[0]:S.h[k][0],d:c?c[1]:S.h[k][1],im:PS[i]||''}:null}).filter(Boolean),PH=(SPR_PH[k]||[]).map(f=>{const u='assets/pv/'+k+'/'+f+'.jpg';return (window.PV_DATA||{})[u]||u});
+    el.querySelector('.spr-go').textContent=`${nm}${spxJo(nm,'으로','로')} 예매하기`;
+    box.innerHTML=`<section class="spr-hero" style="background-image:url(${RC[0]&&RC[0].im||spnPo(t)})"><i></i><div><p class="spr-lb">${esc(B.label)} 추천</p><h3>${esc(tt)}${spxJo(tt,'은','는')}<br>${esc(nm)}에서 보세요</h3><p class="spr-one">${esc(p.one)}</p></div></section>
+      ${RC.length?`<section class="spr-sec spr-rc"><h4>${esc(nm)}${spxJo(nm,'이라서','라서')} 달라지는 장면</h4><p class="spr-sub">${esc(p.why)}</p>
+        <div class="spr-sw">${RC.map((r,i)=>`<div class="spr-cd"><span class="im" style="background-image:url(${r.im})"><em>${i+1} / ${RC.length}</em></span><p>${esc(r.n)}</p><b>${esc(r.h)}</b><span>${esc(r.d)}</span></div>`).join('')}</div>
+        ${RC.length>1?`<div class="spr-dots">${RC.map((r,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}</section>`:''}
+      ${sprReview(t,k)}
+      <section class="spr-sec spr-hl"><h4>${esc(nm)}${spxJo(nm,'은','는')} 이런 곳</h4><p class="spr-sub">${esc(N.sum||'')}</p>${spnHero(k)}
+        ${PH.length?`<div class="spr-ph2">${PH.map(u=>`<i style="background-image:url(${u})"></i>`).join('')}</div>`:''}
+        ${N.warn?`<p class="spr-warn"><b>알아두세요</b> · ${esc(N.warn)}</p>`:''}<button class="spr-more" data-sprhall="${esc(k)}">관 설명 자세히 보기 ${spnChev}</button></section>
       ${others.length?`<section class="spr-sec"><h4>다른 관도 추천해요</h4>${others.map(x=>`<button class="spr-alt" data-sprk="${esc(x)}"><span><b>${esc(aiSpNm(x))}</b><small>${esc(M.picks[x].one)}</small></span>${spIc('right','width:18px;height:18px')}</button>`).join('')}</section>`:''}`;
-    sc.scrollTop=0;fxMount(box,sc)};
+    sc.scrollTop=0;fxMount(box,sc);
+    const sw=box.querySelector('.spr-sw'),dots=box.querySelectorAll('.spr-dots i');
+    if(sw&&dots.length)sw.addEventListener('scroll',()=>{const i=Math.round(sw.scrollLeft/310);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true})};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-sprk],[data-sprbk],[data-sprhall]');if(!b||!el.contains(b))return;const d=b.dataset;
     if(d.sprk)return draw(d.sprk);if('sprbk' in d)return spxTheaters(t,k);if(d.sprhall)return spxHall(d.sprhall,{t})});
   draw(k)};
