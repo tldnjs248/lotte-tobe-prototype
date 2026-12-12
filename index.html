@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='6e7a53b3b2';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='b969f612b5';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -2231,10 +2231,10 @@ function nearList(q,L,spk,regs){const pool=(regs||REGS).flatMap(r=>r[1]).map(t=>
 // 검색 결과 + 가까운 영화관(F-04). 결과가 없고 가까운 곳도 없으면 기존 빈 화면
 function tresHTML(q,L,attr,sel,spk,regs){const N=nearList(q,L,spk,regs);
   if(!L.length&&N.length)return `<div class="tsr0" style="padding:28px 20px 6px"><p>'${esc(q.trim())}'에는 롯데시네마가 없습니다.</p><small>${esc(N[0].from)} 근처에서 가까운 영화관입니다.</small></div>${theaterResultHTML(N,attr,sel)}`;
-  return theaterResultHTML(L,attr,sel)+(N.length?theaterResultHTML(N,attr,sel):'')}
+  return theaterResultHTML(L,attr,sel,q)+(N.length?theaterResultHTML(N,attr,sel):'')}
 function tsugHTML(q,spk,regs){const S=regionSug(q,spk,regs);return S.length?`<div class="tsug"><span>연관 지역</span>${S.map(([lb,n])=>`<button data-tsug="${esc(lb)}">${esc(lb)}<small>${n}</small></button>`).join('')}</div>`:''}
 // 결과 목록: 지역 묶음 머리 '서울(2)' + 줄(이름 · 맞은 별칭 · 보유 스페셜관 최대 3개 · 가까운 영화관만 거리). attr = 줄을 누를 때 쓸 data 이름
-function theaterResultHTML(L,attr,sel){if(!L.length)return `<div class="tsr0"><p>검색 결과가 없습니다.</p><small>지역명이나 영화관명을 다시 확인해주세요.</small></div>`;
+function theaterResultHTML(L,attr,sel,q){if(!L.length)return `<div class="tsr0"><p>${q&&String(q).trim()?`'${esc(String(q).trim())}'에 대한 검색 결과가 없습니다.`:'검색 결과가 없습니다.'}</p><small>지역명이나 영화관명을 다시 확인해주세요.</small></div>`;
   const G=[];L.forEach(r=>{let g=G.find(x=>x.rg===r.rg);if(!g)G.push(g={rg:r.rg,l:[]});g.l.push(r)});
   return G.map(g=>`<div class="tsrh">${esc(g.rg)}<span>(${g.l.length})</span></div>${g.l.map(r=>{const sp=spOwn(r.th).map(k=>SPK[k].lb),spt=sp.length>3?sp.slice(0,3).join(' · ')+` 외 ${sp.length-3}`:sp.join(' · ');
     return `<button class="tsr ${sel&&sel.includes(r.th)?'sel':''}" data-${attr}="${esc(r.th)}"><span class="nm">${esc(r.th)}${r.why?`<small>${esc(r.why)}</small>`:''}</span><span class="sp">${esc(spt)}</span>${NEARKM[r.th]&&!/^약 /.test(r.why||'')?`<span class="km">${NEARKM[r.th]}</span>`:''}</button>`}).join('')}`).join('')}
@@ -2626,7 +2626,7 @@ function otherTheaters(){const s=SES,need=Object.values(PEOPLE).reduce((a,b)=>a+
   // 2026-10-28 사용자 요청 '이 화면도 검색창': 지역명 · 영화관명으로 찾기(예매 시트 영화관 검색 F-04와 같은 theaterSearch). 찾은 영화관은 가까운 순, 앞뒤 1시간 회차 → 없으면 오늘 남은 회차
   const list=q=>{const R=q?theaterSearch(q):null;
     if(R){const L=R.map(r=>r.th).filter(t=>t!==s.th).map(t=>[t,kmTo(s.th,t)]).sort((a,b)=>a[1]-b[1]).slice(0,10);
-      if(!L.length)return R.some(r=>r.th===s.th)?`<div class="tsr0"><p>지금 보고 있는 영화관(${esc(s.th)})입니다.</p><small>다른 지역명이나 영화관명을 입력해주세요.</small></div>`:`<div class="tsr0"><p>검색 결과가 없습니다.</p><small>지역명이나 영화관명을 다시 확인해주세요.</small></div>`;
+      if(!L.length)return R.some(r=>r.th===s.th)?`<div class="tsr0"><p>지금 보고 있는 영화관(${esc(s.th)})입니다.</p><small>다른 지역명이나 영화관명을 입력해주세요.</small></div>`:`<div class="tsr0"><p>'${esc(String(q).trim())}'에 대한 검색 결과가 없습니다.</p><small>지역명이나 영화관명을 다시 확인해주세요.</small></div>`;
       return L.map(([th,k])=>{const all=ses(th),inw=all.filter(win);return rowHTML([th,k,inw.length?inw:all,!inw.length&&all.length?'앞뒤 1시간 회차가 없어 같은 날 다른 시간':''])}).join('')}
     let rows=pick(win),note='';
     if(!rows.length){rows=pick(()=>true);note=rows.length?'앞뒤 1시간 회차가 없어 같은 날 다른 시간 회차를 보여드립니다.':'이 날 같은 영화를 상영하는 가까운 영화관이 없습니다.'}
@@ -2844,7 +2844,7 @@ function typeOf(t){const m=D.movies[t]||{},L=ML.L||{};if(isConcert(t))return IDO
 let GVD=null;function gvDates(){if(GVD)return GVD;GVD={};D.dates.forEach(d=>(schedOf('월드타워')[d.id]||[]).forEach(s=>{if((s.c||[]).some(c=>/^(GV|무대)$/.test(c))&&!isPast(d.id,s.s)&&!GVD[s.m])GVD[s.m]=d.id}));return GVD}
 const dShort=dt=>{const d=D.dates.find(x=>x.id===dt);return `${dt.slice(5).replace('-','.')}(${DOWK[dowOf(dt)]})`};
 const homeList=k=>{if(k!=='스페셜관')return ptList(k);const T=(D.spm||{}).types||{},has=new Set(Object.values(T).flat().map(r=>r[0]));return D.movieOrder.filter(t=>D.movies[t]&&has.has(t))};
-function ptList(k){const all=D.movieOrder.filter(t=>D.movies[t]);if(k==='전체')return all;if(k==='GV·토크'){const g=gvDates();return all.filter(t=>g[t])}return all.filter(t=>typeOf(t)===k)}
+function ptList(k){const all=D.movieOrder.filter(t=>D.movies[t]);if(k==='전체')return all;if(k==='GV·토크'){const g=gvDates();return all.filter(t=>g[t])}return all.filter(t=>typeIs(t,k))}   // 2026-12-12 사용자: 콘서트·라이브 탭에 아이돌 공연도 넣음(typeIs)
 const relOf=t=>(D.movies[t]||{}).rel||((D.ml&&D.ml.mv&&D.ml.mv[t])||{}).rel||'';   // 영화 자료에 개봉일이 없으면 영화 목록 자료(ML)의 개봉일
 const mvDday=t=>{const r=relOf(t);return r?Math.round((new Date(r.replace(/\./g,'-')+'T00:00')-new Date(D.today+'T00:00'))/864e5):0};
 // 영화 찾기(push, 밝은 화면): 위 탭 6개(가로로 넘김) + 포스터 3열 / 스페셜관 9종 줄. 탭을 바꾸면 내용만 바뀜(화면이 쌓이지 않음)
@@ -2857,7 +2857,7 @@ const ptCard=(t,sub)=>{const m=D.movies[t],p=(HD().movies[t]||{}).p||m.p;
   return `<button data-ptmv="${esc(t)}"><span class="po">${p?`<img src="${p}" alt="" loading="lazy" decoding="async">`:''}</span><span class="tl">${rateBadge(m.r)}<b>${esc(m.t)}</b></span><small>${sub}</small></button>`};
 function ptSpBody(){const T=(D.spm||{}).types||{},keys=SPKEYS.filter(x=>(T[x]||[]).some(r=>D.movies[r[0]]));
   if(!keys.length)return `<p class="pt0">해당하는 콘텐츠가 없습니다.</p>`;
-  const k=keys.includes(PTSP)?PTSP:keys[0],X=D.spx[k]||{},S=SPK[k],L=T[k].filter(r=>D.movies[r[0]]),dd=(D.spm.dates||[]).map(d=>d.slice(5).replace('-','.'));PTSP=k;
+  const k=keys.includes(PTSP)?PTSP:keys[0],X=D.spx[k]||{},S=SPK[k],L=T[k].filter(r=>D.movies[r[0]]),dd=(D.dates||[]).slice(0,(D.spm.dates||[]).length).map(d=>d.id.slice(5).replace('-','.'));   /* 2026-12-12 사용자: 날짜는 앱의 오늘(10.24)부터 */PTSP=k;
   return `<div class="ptspc">${keys.map(x=>`<button data-ptsp="${x}" class="${x===k?'on':''}">${esc(SPK[x].lb)}</button>`).join('')}</div>
   <div class="ptsp"><button ${X.sp?`data-go="page:sp_${X.sp}"`:''}><span class="t"><b>${esc(S.lb)}</b><small>${esc(X.intro||'')}</small></span>${X.sp?'<em class="ptsp-more">자세히 보기</em>'+ico.chev.replace('<svg','<svg class="ar"'):''}</button></div>
   <p class="ptn"><span class="num">${L.length}</span>편${dd.length?` · 롯데시네마 상영시간표 ${dd[0]}–${dd[dd.length-1]}`:''}</p><div class="ptg">${L.map(([t])=>ptCard(t,`영화관 <span class="num">${spCnt(k,t)}</span>곳`)).join('')}</div>`}
@@ -2951,7 +2951,7 @@ function searchHTML(q){const n=tqn(q),hint=`<p class="sr0">영화 제목, 영화
   const evs=sec('이벤트',ev.length,`<div class="evl">${(SEVX?ev:ev.slice(0,4)).map(evRow).join('')}</div>${ev.length>4?`<button class="srmore" data-sevx>${SEVX?'접기':'이벤트 더보기'}<svg width="10" height="6" viewBox="0 0 10 6" style="transform:rotate(${SEVX?180:0}deg)"><path d="m1 1 4 4 4-4" fill="none" stroke="#9a9a9a" stroke-width="1.2"/></svg></button>`:''}`);
   const ths=sec('영화관',th.length,`<div class="srth">${theaterResultHTML(th,'srth').replace(/<div class="tsrh">[\s\S]*?<\/div>/g,'')}</div>`);
   const body=K?info+evs+mvs+ths:info+mvs+evs+ths;   // 굿즈 · 이벤트 · 무대인사 · 할인을 찾으면 이벤트가 먼저
-  return body?chips+body:`<div class="tsr0"><p>검색 결과가 없습니다.</p><small>검색어를 다시 확인해주세요.</small></div>`}   // 결과가 없으면 연관 검색어도 숨김(수정본 A10)
+  return body?chips+body:`<div class="tsr0"><p>'${esc(String(q).trim())}'에 대한 검색 결과가 없습니다.</p><small>검색어를 다시 확인해주세요.</small></div>`}   // 결과가 없으면 연관 검색어도 숨김(수정본 A10)
 function openSearch(opt){if(!(opt&&opt.keep)){SQ='';SEVX=false}
   const el=scr(`<div class="srbox">${tsBox(SQ,'영화, 영화관, 지역, 이벤트를 검색해주세요.')}</div><div class="body srb" style="top:166px">${searchHTML(SQ)}<div style="height:94px"></div></div>${navBar('검색')}${tabBar('')}`,'');
   el.dataset.page='search';push(el);wireNav(el);wireTabs(el);
@@ -2979,7 +2979,7 @@ function evList(){const q=String(EVS.q||'').trim(),g=q?KWG.find(G=>G.some(a=>ntx
   const st=(a,b)=>b.s.localeCompare(a.s);
   return L.sort(EVS.sort==='추천순'?(a,b)=>(b.rec||0)-(a.rec||0)||st(a,b):EVS.sort==='최신순'?st:(a,b)=>a.e.localeCompare(b.e)||st(a,b))}
 function evBodyHTML(){const L=evList();
-  return L.length?`<div class="evl evtl">${L.map(evRow).join('')}</div>`:`<div class="tsr0" style="padding-top:80px"><p>${EVS.q?'검색 결과가 없습니다.':EVS.on==='ing'?'진행 중인 이벤트가 없습니다.':'종료된 이벤트가 없습니다.'}</p>${EVS.q?'<small>이벤트 제목을 다시 확인해주세요.</small>':''}</div>`}
+  return L.length?`<div class="evl evtl">${L.map(evRow).join('')}</div>`:`<div class="tsr0" style="padding-top:80px"><p>${EVS.q?`'${esc(String(EVS.q).trim())}'에 대한 검색 결과가 없습니다.`:EVS.on==='ing'?'진행 중인 이벤트가 없습니다.':'종료된 이벤트가 없습니다.'}</p>${EVS.q?'<small>이벤트 제목을 다시 확인해주세요.</small>':''}</div>`}
 function evHeadHTML(){return `<div class="evtop"><div class="evst">${[['ing','진행중'],['end','종료']].map(([k,l])=>`<button data-evon="${k}" class="${EVS.on===k?'on':''}">${l}</button>`).join('')}<a href="#" class="evwin" data-go="toast:${encodeURIComponent('테스트에서는 지원하지 않는 기능입니다.')}">당첨자 발표 &gt;</a></div>
   <div class="evk">${EVK.map(k=>`<button data-evk="${esc(k)}" class="${EVS.k===k?'on':''}">${esc(k)}</button>`).join('')}</div>
   <label class="evsch"><input data-evq type="search" enterkeyhint="search" autocomplete="off" placeholder="이벤트 제목을 입력해주세요." value="${esc(EVS.q)}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="6.4" fill="none" stroke="#111" stroke-width="1.7"/><path d="m13.4 13.4 4.6 4.6" stroke="#111" stroke-width="1.7" stroke-linecap="round"/></svg></label>
@@ -3968,7 +3968,7 @@ otherTheaters=function(){
   const mark=th=>{const q=st.q.trim(),i=q?th.indexOf(q):-1;return i<0?esc(th):`${esc(th.slice(0,i))}<b>${esc(q)}</b>${esc(th.slice(i+q.length))}`};
   const listHTML=()=>{const F=found();
     if(F)return F.length?`<p class="otsn">영화관을 고르면 그 영화관 회차만 보여드려요.</p>${F.map(([th,km])=>`<button type="button" class="otth" data-otth="${esc(th)}"><span>${mark(th)}</span><span class="num">${th===s.th?'지금 영화관':kmTx(km)}</span></button>`).join('')}`
-      :'<div class="tsr0"><p>검색 결과가 없습니다.</p><small>지역명이나 영화관명을 다시 확인해주세요.</small></div>';
+      :`<div class="tsr0"><p>'${esc(String(st.q).trim())}'에 대한 검색 결과가 없습니다.</p><small>지역명이나 영화관명을 다시 확인해주세요.</small></div>`;
     const R=rows(st.win,st.type).filter(r=>r[2].length);
     if(R.length)return R.map(rowHTML).join('');
     return (st.th?`<section class="otsr none"><div class="otsh"><b>${esc(st.th)}</b>${st.th===s.th?'<em>지금 영화관 · 다른 관</em>':`<span class="num">${kmTx(kmTo(s.th,st.th))}</span>`}</div></section>`:'')+emptyHTML()};
