@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='71fd2bee42';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='d53c5e8438';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -4268,7 +4268,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spxhs],[da
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-spxrall]');if(!b)return;e.stopPropagation();BK.q='';const p=sheet.querySelector('#pTh'),i=p.querySelector('[data-tq]');i.value='';p.querySelector('[data-tqx]').hidden=true;p.querySelector('[data-tres]').innerHTML=panelReg()},true);
 
 // 2026-12-12 사용자: 영화 찾기(관람 목적) — 포스터는 영화 상세, 카드 아래 [예매하기]는 그 탭 조건으로 예매할 수 있는 영화관 시트 → 고르면 영화 예매 탭
-{const _pb=ptBody;ptBody=function(){return _pb.apply(this,arguments).replace(/<button data-ptmv="([^"]*)">([\s\S]*?)<\/button>/g,'<div class="ptc"><button data-ptmv="$1">$2</button><button type="button" class="ptbk" data-ptbk="$1">예매하기</button></div>')}}
+// 2026-12-12 사용자: 스페셜관 탭 칩에 씨네커플 — 공식 시간표 자료(D.spm)에 없어서 예매 시트와 같은 시간표(4일)에서 모음 [영화, 영화관 수, 회차 수]
+function spxSpmCouple(){const T=(D.spm||{}).types;if(!T||T['씨네커플'])return;const c={};
+  spThs('씨네커플').forEach(th=>{const seen=new Set();D.dates.slice(0,4).forEach(d=>(schedOf(th)[d.id]||[]).forEach(s=>{if(s.spl!=='씨네커플'||!D.movies[s.m])return;const r=c[s.m]||(c[s.m]=[s.m,0,0]);r[2]++;if(!seen.has(s.m)){seen.add(s.m);r[1]++}}))});
+  T['씨네커플']=Object.values(c).sort((a,b)=>b[1]-a[1]||b[2]-a[2])}
+{const _pb=ptBody;ptBody=function(k){if(k==='스페셜관')spxSpmCouple();return _pb.apply(this,arguments).replace(/<button data-ptmv="([^"]*)">([\s\S]*?)<\/button>/g,'<div class="ptc"><button data-ptmv="$1">$2</button><button type="button" class="ptbk" data-ptbk="$1">예매하기</button></div>')}}
 function spxBookMv(t,th,dt){FLOW++;openBooking({movie:t});Object.assign(BK,{tab:'movie',movie:t,slots:[th,null,null],active:0,filter:'all',spk:null,date:dt||D.today,hour:null,cmp:false,panel:null});spxLastTh=th;renderBK()}
 const GVC=s=>(s.c||[]).some(c=>/^(GV|무대)$/.test(c));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ptbk]');if(!b)return;e.preventDefault();e.stopPropagation();const t=b.dataset.ptbk,pg=b.closest('[data-page="purpose"]'),tab=pg&&pg.querySelector('.pttab .on')?pg.querySelector('.pttab .on').dataset.ptt:'전체';
