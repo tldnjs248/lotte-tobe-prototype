@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='1c12e98a87';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='80fa6220b6';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -1622,6 +1622,14 @@ button.c{padding:0;background:none;cursor:pointer}
 
 /* 2026-12-12 관 설명 → 영화관 시트: 머리에 관 타일 */
 .spx-mvh img{width:64px;height:36px;border-radius:3px;object-fit:cover}
+
+/* 2026-12-12 목록 5개 + 더보기 · 검색 결과 종류 사이 8px 띠 */
+.xo:not(.xon){display:none!important}
+.srmore.xmore{margin-top:0}
+.srband{height:8px;background:#F5F5F5;margin:24px 0 0}
+.aisr + .srband,.srmore + .srband,.spx-srh + .srband{margin-top:6px}
+.srband + .srh{margin-top:20px}
+.srlast{border-bottom:0!important}
 </style>
 <aside class="side jmp">
 <button data-jump="f12"><small>F-01 · F-02</small><b>스페셜관 탐색 · 비교</b></button>
@@ -3291,6 +3299,10 @@ function aiRecs(p){const pick=to=>{const A=[];p.days.forEach(d=>(schedOf(p.th)[d
   if(out.length<2)for(const s of L){if(out.length>=2)break;if(s.spl&&AI_SP[s.spl]&&!out.some(o=>o.spl===s.spl))out.push(s)}
   const nm=L.find(x=>!x.spl);if(nm)out.push(nm);return out}
 const AI_REASON_BY={'큰 화면':{SPLEX:'가장 큰 화면이라 장면 끝까지 몰입돼요'},'체험':{SPLEX:'가장 큰 화면이라 액션 장면이 더 크게 다가와요'},'사운드':{SPLEX:'큰 화면에 맞춘 음향이라 소리도 크게 들려요'},'가족':{SPLEX:'넓은 관이라 가족이 나란히 앉기 좋아요'},'편한 좌석':{SPLEX:'가장 큰 화면을 뒤쪽 좌석에서 편하게 봐요'}};
+// 추천 이유가 공백 빼고 14자 이상이면 두 줄: '-라 · -서 · -여 · -고' 뒤에서, 없으면 가운데에 가까운 띄어쓰기에서 끊음(2026-12-12 사용자 결정)
+const aiWhy2=t=>{t=String(t||'');if(t.replace(/\s/g,'').length<14)return esc(t);let m=t.match(/^(.*?\S(?:라|서|여|고))\s(.+)$/);
+  if(!m){const mid=t.length/2,k=[...t.matchAll(/\s/g)].map(x=>x.index).sort((x,y)=>Math.abs(x-mid)-Math.abs(y-mid))[0];if(k==null)return esc(t);m=[0,t.slice(0,k),t.slice(k+1)]}
+  return esc(m[1])+'<br>'+esc(m[2])};
 const aiWhy=(k,p)=>{for(const lb of p.pLb){const r=(AI_REASON_BY[lb]||{})[k];if(r)return r}return AI_REASON[k||'']||''};
 function aiSearchHTML(p){const R=aiRecs(p);
   const want=p.pLb.length?p.pref:[],miss=want.length&&R.length&&AI_SP[want[0]]&&!R.some(s=>s.spl===want[0])?[aiSpNm(want[0])]:[];   // TC-F03-20: 가장 바라는 관(첫째)이 없으면 안내
@@ -3298,8 +3310,8 @@ function aiSearchHTML(p){const R=aiRecs(p);
   const G=[];R.forEach(s=>{const g=G.find(x=>x.s.m===s.m);g?g.also.push(s):G.push({s,also:[]})});   // 2026-12-12 사용자: 같은 영화는 카드 하나로
   const pr=s=>{const ad=aiAdult(s);return ad?`<span>1인 ${won(ad)}</span>`:''};
   const rows=G.map(({s,also},i)=>`<div class="aisr-r${i===0?' best':''}"><div class="aisr-m"><img src="${aiPoster(s.m)}" alt=""><div><b>${esc(s.m)}</b><small>${esc(s.th)} · ${aiDay(s.dt)}</small></div>${i===0?'<span class="aisr-1">AI 추천</span>':''}</div>
-    <div class="aisr-g">${card(s)}<div class="aisr-w"><b>${aiSpNm(s.spl)}</b><p>${aiWhy(s.spl,p)}</p>${pr(s)}</div></div>
-    ${also.map(a=>`<div class="aisr-al"><div class="aisr-g">${card(a)}<div class="aisr-w"><b>${esc(aiSpNm(a.spl))}에서도 추천해요</b><p>${aiWhy(a.spl,p)}</p>${pr(a)}</div></div></div>`).join('')}</div>`).join('');
+    <div class="aisr-g">${card(s)}<div class="aisr-w"><b>${aiSpNm(s.spl)}</b><p>${aiWhy2(aiWhy(s.spl,p))}</p>${pr(s)}</div></div>
+    ${also.map(a=>`<div class="aisr-al"><div class="aisr-g">${card(a)}<div class="aisr-w"><b>${esc(aiSpNm(a.spl))}에서도 추천해요</b><p>${aiWhy2(aiWhy(a.spl,p))}</p>${pr(a)}</div></div></div>`).join('')}</div>`).join('');
   return `<section class="aisr" data-ain="${p.n}"><div class="aisr-h">${AIB}이렇게 알아들었어요</div><div class="aisr-c">${pills}</div>${p.late?`<p class="aisr-x">${esc(p.tLb)} 회차${p.late==='over'?'는 모두 끝났어요':'가 없어요'}. 가장 빠른 회차를 보여드려요.</p>`:''}${miss.length?`<p class="aisr-x">${esc(p.th)}에는 ${miss.join(' · ')} 회차가 없어 다른 스페셜관을 보여드려요.</p>`:''}
     ${rows||'<p class="aisr-0">조건에 맞는 회차가 없어요. 날짜나 시간을 바꿔서 다시 말해주세요.</p>'}
     <p class="aisr-n">남은 좌석이 ${p.n}석 이상인 회차만 골랐어요. 회차를 누르면 인원 ${p.n}명으로 예매를 이어가요.</p></section>`}
@@ -4159,7 +4171,7 @@ function spxThList(t,o){const host=stack[stack.length-1].el,m=D.movies[t]||{r:'A
     <div class="spx-mv">${spnPo(t)?`<img src="${spnPo(t)}" alt="">`:''}<div><p>${rateBadge(m.r,'spx-rt')}${esc(t)}</p><small>${esc(o.sub)}</small></div></div>
     <p class="spx-cap">${esc(o.cap)} · 가까운 순</p>
     <div class="spx-ls">${L.length?L.map((x,i)=>`<button class="spx-tr" data-spxi="${i}"><div><p>${esc(x.th)}${x.km!=null?` <span>(${x.km.toFixed(1)}KM)</span>`:''}</p><small>${esc(o.row(x))}</small></div>${spIc('right','width:20px;height:20px')}</button>`).join(''):`<p class="spx-0">${esc(o.none)}</p>`}</div></div>`;
-  host.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
+  host.appendChild(ov);spxFoldEl(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
   const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),320)};
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-spxx],[data-spxi]');if(!b)return;e.stopPropagation();close();if(b.dataset.spxi){const x=L[+b.dataset.spxi];setTimeout(()=>o.book(x.th,x.ds),180)}})}
 function spxTheaters(t,k){const nm=aiSpNm(k);
@@ -4267,8 +4279,8 @@ function spxHallSearch(k){const nm=aiSpNm(k),N=SPN[k]||{};let ths=spThs(k).map(t
   const mv=new Set(),has=new Set();ths.forEach(({th})=>D.dates.slice(0,4).forEach(d=>(schedOf(th)[d.id]||[]).forEach(s=>{if(s.spl===k&&!isPast(d.id,s.s)&&D.movies[s.m]){mv.add(s.m);has.add(th)}})));const M=[...mv];
   ths=ths.filter(x=>has.has(x.th));   // 자료에 '보유'로만 있고 4일 안에 회차가 없는 곳은 뺌
   return `<h3 class="srh">스페셜관</h3><button class="spx-srh" data-spxhs="${esc(k)}"><i style="background-image:url(${spnTile(k)})"></i><span><b>${esc(nm)}</b><small>${esc(N.feel||N.sum||'')}</small></span><em>관 설명 ${spIc('right','width:13px;height:13px')}</em></button>
-  ${ths.length?`<h3 class="srh">${esc(nm)} 보유 영화관<span class="num">(${ths.length})</span></h3><div class="spx-srt">${ths.slice(0,8).map(x=>`<button data-spxsth="${esc(x.th)}|${esc(k)}"><span>${esc(x.th)}${x.km!=null?` <small>(${x.km.toFixed(1)}KM)</small>`:''}</span>${spIc('right','width:18px;height:18px')}</button>`).join('')}</div>`:''}
-  ${M.length?`<h3 class="srh">${esc(nm)} 상영 영화<span class="num">(${M.length})</span></h3>${M.slice(0,8).map(t=>srRow(t)).join('')}`:''}`}
+  ${ths.length?`<h3 class="srh">${esc(nm)} 보유 영화관<span class="num">(${ths.length})</span></h3><div class="spx-srt">${ths.map(x=>`<button data-spxsth="${esc(x.th)}|${esc(k)}"><span>${esc(x.th)}${x.km!=null?` <small>(${x.km.toFixed(1)}KM)</small>`:''}</span>${spIc('right','width:18px;height:18px')}</button>`).join('')}</div>`:''}
+  ${M.length?`<h3 class="srh">${esc(nm)} 상영 영화<span class="num">(${M.length})</span></h3>${M.map(t=>srRow(t)).join('')}`:''}`}
 {const _s=searchHTML;searchHTML=function(q){const h=_s.apply(this,arguments),k=spxHallQ(q);if(!k)return h;const sec=spxHallSearch(k);return /검색 결과가 없습니다/.test(h)?sec:sec+h}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-spxhs],[data-spxsth]');if(!b)return;e.stopPropagation();
   if(b.dataset.spxhs)return spxHall(b.dataset.spxhs);
@@ -4287,7 +4299,7 @@ function spxHallThs(k){const host=stack[stack.length-1].el,nm=aiSpNm(k),N=SPN[k]
     <div class="spx-mv spx-mvh"><img src="${spnTile(k)}" alt=""><div><p>${esc(nm)}</p><small>${esc(N.feel||'')}</small></div></div>
     <p class="spx-cap">${esc(nm)} 회차가 있는 영화관 · 가까운 순</p>
     <div class="spx-ls">${L.length?L.map((x,i)=>`<button class="spx-tr" data-spxi="${i}"><div><p>${esc(x.th)}${x.km!=null?` <span>(${x.km.toFixed(1)}KM)</span>`:''}</p><small>${esc(`${nm}${x.s.h?` ${x.s.h}관`:''} · 가장 빠른 회차 ${dShort(x.ds[0])} ${x.s.s}`)}</small></div>${spIc('right','width:20px;height:20px')}</button>`).join(''):`<p class="spx-0">지금 예매할 수 있는 ${esc(nm)} 회차가 없습니다.</p>`}</div></div>`;
-  host.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
+  host.appendChild(ov);spxFoldEl(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
   const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),320)};
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-spxx],[data-spxi]');if(!b)return;e.stopPropagation();close();if(b.dataset.spxi){const x=L[+b.dataset.spxi];setTimeout(()=>spxOpenThHall(x.th,k),180)}})}
 // TC-F03-17: 영화관이 없는 역 · 동네 이름은 F-04와 같은 거리 계산으로 가장 가까운 영화관
@@ -4318,6 +4330,24 @@ function spxPtspShow(){const r=document.querySelector('#phone [data-page="purpos
   if(on.offsetLeft<r.scrollLeft||on.offsetLeft+on.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=Math.max(0,on.offsetLeft-20)}
 {const _op=openPurpose;openPurpose=function(){const v=_op.apply(this,arguments);try{spxPtspShow()}catch(e){}return v}}
 document.addEventListener('click',e=>{if(e.target.closest('#phone [data-page="purpose"] [data-ptt]'))setTimeout(spxPtspShow,0)});
+
+/* 2026-12-12 사용자 결정: 영화관 · 영화 목록은 5개까지 + '○○ 더보기'(누르면 펼침 · 접기), 검색 결과 종류 사이 8px 연한 띠 */
+let SPX_XG=0;
+const spxChev=up=>`<svg width="10" height="6" viewBox="0 0 10 6" style="transform:rotate(${up?180:0}deg)"><path d="m1 1 4 4 4-4" fill="none" stroke="#9a9a9a" stroke-width="1.2"/></svg>`;
+function spxFoldItems(items,lb,after){if(items.length<=5)return;const g='x'+(++SPX_XG);items.slice(5).forEach(x=>{x.classList.add('xo');x.dataset.xg=g});
+  const b=document.createElement('button');b.className='srmore xmore';b.dataset.xm=g;b.dataset.lb=lb;b.innerHTML=lb+' 더보기'+spxChev(0);after.after(b)}
+function spxFoldEl(el){const it=[...el.querySelectorAll('.spx-ls > .spx-tr')];if(it.length)spxFoldItems(it,'영화관',it[it.length-1])}
+function spxSrFold(h){const T=document.createElement('template');T.innerHTML=h;const R=T.content;
+  [...R.children].forEach(hd=>{if(!hd.matches('h3.srh'))return;const n=hd.nextElementSibling;
+    if(n&&n.matches('.spx-srt,.srth'))spxFoldItems([...n.querySelectorAll(':scope > button')],'영화관',n);
+    else if(n&&n.matches('.srr')){const it=[];let x=n;while(x&&x.matches('.srr')){it.push(x);x=x.nextElementSibling}spxFoldItems(it,/^콘텐츠/.test(hd.textContent)?'콘텐츠':'영화',it[it.length-1])}});
+  [...R.children].forEach((hd,i)=>{if(i===0||!hd.matches('h3.srh'))return;const p=hd.previousElementSibling;
+    const last=!p?null:p.matches('.spx-srt,.srth')?[...p.querySelectorAll(':scope > button')].pop():p.matches('.srr')?p:null;if(last)last.classList.add('srlast');
+    const d=document.createElement('div');d.className='srband';hd.before(d)});
+  const w=document.createElement('div');w.appendChild(R);return w.innerHTML}
+{const _s=searchHTML;searchHTML=function(){const h=_s.apply(this,arguments);try{return spxSrFold(h)}catch(e){return h}}}
+document.addEventListener('click',e=>{const b=e.target.closest('#phone [data-xm]');if(!b)return;e.stopPropagation();const on=b.classList.toggle('on');
+  b.closest('#phone').querySelectorAll(`[data-xg="${b.dataset.xm}"]`).forEach(x=>x.classList.toggle('xon',on));b.innerHTML=(on?'접기':b.dataset.lb+' 더보기')+spxChev(on)},true);
 
 })();</script>
 </html>
