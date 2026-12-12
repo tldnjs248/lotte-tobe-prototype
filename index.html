@@ -10,7 +10,7 @@
 <style>html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media (max-width:500px){html,body{background:var(--sbc,#fff)!important}#sb{display:none!important}}
 #phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}</style>
-<script>window.__V='80fa6220b6';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
+<script>window.__V='7e2de9582b';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v===window.__V)return;let k='rl'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script>
 <title>롯데시네마 To-Be 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@400;500;700&display=swap">
@@ -4246,7 +4246,7 @@ function spxSheet(){if(BK.filter!=='special')return;const w=sheet.querySelector(
   kr.innerHTML=[['','전체'],...keys.map(k=>[k,SPK[k].lb])].map(([k,l])=>`<button data-spk="${k}" class="${(BK.spk||'')===k?'on':''}">${esc(l)}</button>`).join('');
   const on=kr.querySelector('.on');if(on)kr.scrollLeft=Math.max(0,on.offsetLeft-kr.offsetLeft-150);
   let h='';
-  if(!BK.spk){if(keys.length)h=`<div class="spx-mh"><h4>${BK.cmp&&BK.slots.filter(Boolean).length>1?'비교 중인 영화관에서':'이 영화관에서'} 볼 수 있는 스페셜관</h4><span>누르면 관 설명</span></div>
+  if(!BK.spk){if(keys.length)h=`<div class="spx-mh"><h4>${BK.cmp&&BK.slots.filter(Boolean).length>1?'비교 중인 영화관에서':'이 영화관에서'} 볼 수 있는 스페셜관</h4></div>
     <div class="spx-ms">${keys.map(k=>`<button class="spx-mi" data-spxhall="${esc(k)}"><i style="background-image:url(${spnTile(k)})"></i><p>${esc(aiSpNm(k))}</p><span>${esc((SPN[k]||{}).feel||'')}</span></button>`).join('')}</div>`}
   else if(SPN[BK.spk])h=`<button class="spx-sum" data-spxhall="${esc(BK.spk)}"><i style="background-image:url(${spnTile(BK.spk)})"></i><span>${esc(SPN[BK.spk].sum)}</span><em>자세히 ${spIc('right','width:13px;height:13px')}</em></button>`;
   if(h)stk.insertAdjacentHTML('afterend',`<div class="spx-blk">${h}</div>`);
@@ -4261,7 +4261,7 @@ spInfo=function(k){if(sheet.classList.contains('on')){BKY=sheet.querySelector('.
 /* ---------- 그 밖의 AI 화면 입구 숨김(데이터는 그대로) ---------- */
 // 통합 검색의 상황 조건 제안 · AI 결과는 그대로 보임(2026-12-12 사용자)
 // 시연: 서울대입구 = 수퍼LED · 광음LED · 리클라이너 · 씨네패밀리 · 씨네커플 회차가 매일 있음(평촌은 리클라이너 관이 있어도 회차가 생기지 않음). 관이 가장 많이 보이는 날로
-const SPX_DEMO='서울대입구';
+const SPX_DEMO='평촌(범계역)';   // 2026-12-12 사용자 결정: 예매 시트 기본 영화관 평촌(샤롯데 · 수퍼플렉스 · 광음LED · 씨네커플)
 function spxDemoSheet(){jumpReset();const th=SPX_DEMO;openBooking({tab:'theater',theater:th});Object.assign(BK,{slots:[th,null,null],active:0,filter:'special',spk:null,hour:null,cmp:false});spxLastTh=th;
   let best=D.today,n=-1;D.dates.slice(0,4).forEach(d=>{BK.date=d.id;const c=spxAvail().length;if(c>n){n=c;best=d.id}});BK.date=best;renderBK()}
 Object.assign(JUMP,{
