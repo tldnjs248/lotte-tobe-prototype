@@ -30,7 +30,7 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 .seg span.cur{color:var(--ink)}
 
 /* 폰 */
-.col{position:absolute;transition:opacity .7s ease,transform 1.1s var(--ease)}
+.col{position:absolute;transition:opacity .7s ease,transform 1.1s var(--ease),filter .7s ease}
 .col.asis{left:250px;top:350px;width:260px}
 .col.fin{left:590px;top:206px;width:330px}
 .lab{position:absolute;left:0;bottom:100%;margin-bottom:16px;height:24px;width:300px;font-size:20px;font-weight:600;color:var(--ink3);white-space:nowrap}
@@ -81,19 +81,28 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 
 /* 목록(파트 1 개선 포인트 = 파트 2 바뀐 점) */
 .lwrap{position:absolute;left:1060px;top:600px;width:680px}
-.lhd{position:absolute;left:0;bottom:100%;margin-bottom:14px;font-size:17px;font-weight:600;color:var(--ink3);transition:opacity .4s ease}
+.lhd{position:absolute;left:0;bottom:100%;margin-bottom:14px;height:22px;width:300px;font-size:17px;font-weight:600;color:var(--ink3);transition:opacity .4s ease}
 .it{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:22px 0 0;height:80px;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;position:relative}
 .it:last-child{border-bottom:1px solid var(--line);height:81px}
 .it .t{display:flex;align-items:baseline;gap:16px;font-size:26px;font-weight:700;color:#b0b0b5;transition:color .4s ease}
 .it .t i{font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;width:22px}
-.it .nt{position:absolute;right:0;top:29px;font-size:16px;font-weight:500;color:var(--ink3);transition:opacity .4s ease}
+/* 2차 문제(회색) → 한 번 더 넘기면 개선 포인트로 줄마다 차례로 바뀜 */
+.it .sw{display:grid}
+.it .sw>span{grid-area:1/1;transition:opacity .45s ease,transform .75s var(--ease);transition-delay:var(--d,0s)}
+.it .pb{color:#a1a1a6;font-weight:600}
+.it .im{opacity:0;transform:translateY(16px)}
+.fl .it .pb{opacity:0;transform:translateY(-16px)}
+.fl .it .im{opacity:1;transform:none}
+.lhd span{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .4s ease}
+.lhd .h2{opacity:0}.fl .lhd .h1{opacity:0}.fl .lhd .h2{opacity:1}
 .it .bar{position:absolute;left:38px;right:0;bottom:-1px;height:2px;overflow:hidden}
 .it .bar span{display:block;height:100%;width:0;background:var(--ink)}
 .it:hover .t{color:#6e6e73}
 .it.cur .t{color:var(--ink)}
 .it:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:4px}
 .P1 .it .t{color:var(--ink)}
-.P2 .it .nt,.P2 .lhd{opacity:0}
+.P1:not(.fl) .it .t i{color:#a1a1a6}
+.P2 .lhd{opacity:0}
 
 /* 파트 3 */
 .p3{position:absolute;left:880px;top:222px;width:840px}
@@ -126,7 +135,11 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 .fn{font-size:14px;color:var(--ink3);margin-top:18px;line-height:1.5}
 
 /* 파트 3: 기존 앱 폰은 빠지고 최종 폰이 왼쪽으로 */
-.P1 .col.fin{opacity:0;transform:translateY(60px)}
+/* 파트 1: 최종 폰 자리는 흐리게만 */
+.P1 .col.fin{opacity:.16;filter:grayscale(1)}
+.P1.fl .col.fin{opacity:.3}
+.P1 .col.fin .cap{opacity:0}
+.col.fin .cap{transition:opacity .5s ease}
 .P3 .col.asis{opacity:0;transform:translateX(-80px)}
 .P3 .col.fin{transform:translateX(-170px)}
 .P3 .lwrap{opacity:0;pointer-events:none}
@@ -187,7 +200,7 @@ const C={
   p1:{eye:'2차 사용성 테스트에서 아쉬웠던 점',
       head:'두 영화관을 나란히 본 사람,<br>20명 중 3명',
       stats:[['3','명','미션 4에서 나란히 보기 사용<br>20명 중'],['40','%','기능을 알아차린 사람<br>20명 중 8명'],['3.59','','기능 필요도<br>5점 만점']],
-      listHead:'개선 포인트'},
+      listHead:['2차 개선안에서 남은 문제','개선 포인트']},
   p2:{eye:'바꾼 점 3가지',head:'영화관이 하나여도,<br>바로 비교할 수 있게'},
   p3:{meta:'2차 개선안 20명 · 최종 개선안 19명 · 사후 설문과 미션 4 기록',
       head:'두 영화관 비교 기능,<br>알아차린 사람 40%에서 68%로',
@@ -199,13 +212,13 @@ const C={
   /* 왼쪽 폰: 파트 1은 2차 개선안, 파트 2는 기존 앱 */
   left:[{lab:'2차 개선안',img:'di/tb/h3_cmp.webp',W:860,H:1864,b:[[646,456,180,50],[32,901,532,763]],big:1,h:'‘나란히 보기’로 두 열 비교',p:'영화관을 두 곳 골라야<br>버튼이 보임'},
         {lab:'기존 앱',img:'tp/s2.jpg',W:390,H:845,b:[[14,160,123,48],[18,455,59,25]],h:'영화관 칸을 열어야 바뀜',p:'영화관을 하나씩 바꿔 가며<br>시간표를 기억해서 비교'}],
-  /* 개선 포인트 = 바뀐 점. nt는 파트 1에서만 보이는 2차 때 문제 */
+  /* 개선 포인트 = 바뀐 점. pb는 파트 1에서 먼저 회색으로 보이는 2차 때 문제 */
   items:[
-    {t:'‘영화관 비교하기’로 이름 변경',nt:'2차 · 이름만으론 무엇인지 모름',
+    {t:'‘영화관 비교하기’로 이름 변경',pb:'‘나란히 보기’, 이름만으론 무엇인지 모름',
      fin:{v:'fn/v2.mp4',poster:'fn/v2p.webp',h:'‘영화관 비교하기’ 버튼',p:'버튼 이름으로 할 일을 알리고<br>누르면 회차를 영화관별 열로 나눔'}},
-    {t:'영화관이 하나여도 보이는 버튼',nt:'2차 · 두 곳을 골라야 보임',
+    {t:'영화관이 하나여도 보이는 버튼',pb:'영화관을 두 곳 골라야 버튼이 보임',
      fin:{seq:['fn/c41_a.webp','fn/c41_b.webp'],steps:[[1300,'tap',84,26.6],[1850,'show',1]],dur:3600,h:'영화관이 하나여도 보이는 버튼',p:'누르면 빈 칸에 넣을 영화관을<br>바로 고름'}},
-    {t:'고르면 바로 나란히 비교',nt:'2차 · 한 번 더 눌러야 나란히',
+    {t:'고르면 바로 나란히 비교',pb:'고른 뒤 한 번 더 눌러야 나란히',
      fin:{seq:['fn/c41_b.webp','fn/c41_c.webp'],steps:[[1400,'show',1]],dur:3200,h:'최대 3곳 회차를 한 화면에',p:'고르는 즉시 같은 날짜 · 필터로<br>시작 시간과 남은 좌석을 나란히'}}
   ]
 };
@@ -213,8 +226,8 @@ const C={
 const $=id=>document.getElementById(id);
 $('pgNo').textContent=C.pgNo;$('pgName').textContent=C.pgName;$('ttl').textContent=C.title;
 $('seg').innerHTML=C.parts.map((p,i)=>`<span data-p="${i}"><i>0${i+1}</i>${p}</span>`).join('');
-const segs=[...$('seg').children];segs.forEach((s,i)=>s.addEventListener('click',()=>go(i*3)));
-$('p1eye').textContent=C.p1.eye;$('p1head').innerHTML=C.p1.head;$('lhd').textContent=C.p1.listHead;
+const segs=[...$('seg').children];segs.forEach((s,i)=>s.addEventListener('click',()=>go(S0[i])));
+$('p1eye').textContent=C.p1.eye;$('p1head').innerHTML=C.p1.head;$('lhd').innerHTML=C.p1.listHead.map((h,i)=>`<span class="h${i+1}">${h}</span>`).join('');
 $('p1st').innerHTML=C.p1.stats.map(s=>`<div class="stat"><b>${s[0]}<small>${s[1]}</small></b><span>${s[2]}</span></div>`).join('');
 $('p2eye').textContent=C.p2.eye;$('p2head').innerHTML=C.p2.head;
 $('p3meta').textContent=C.p3.meta;$('p3head').innerHTML=C.p3.head;
@@ -236,9 +249,9 @@ const lfCp=C.left.map(a=>{const d=document.createElement('div');d.innerHTML=`<h3
 $('lab2').textContent=C.left[0].lab;$('lab1').textContent=C.left[1].lab;
 
 /* 목록 */
-$('list').innerHTML=C.items.map((x,i)=>`<button class="it" role="tab" data-i="${i}"><span class="t"><i>0${i+1}</i>${x.t}</span><span class="nt">${x.nt}</span><span class="bar"><span></span></span></button>`).join('');
+$('list').innerHTML=C.items.map((x,i)=>`<button class="it" role="tab" data-i="${i}"><span class="t"><i>0${i+1}</i><span class="sw" style="--d:${(i*.14).toFixed(2)}s"><span class="pb">${x.pb}</span><span class="im">${x.t}</span></span></span><span class="bar"><span></span></span></button>`).join('');
 const its=[...document.querySelectorAll('.it')];
-its.forEach(b=>b.addEventListener('click',()=>go(3+(+b.dataset.i))));
+its.forEach(b=>b.addEventListener('click',()=>go(S0[1]+(+b.dataset.i))));
 
 /* 최종 층 */
 const fnCp=C.items.map(x=>{const d=document.createElement('div');d.innerHTML=`<h3>${x.fin.h}</h3><p>${x.fin.p}</p>`;$('fnCap').appendChild(d);return d;});
@@ -272,12 +285,12 @@ function countUp(on){cancelAnimationFrame(cnt);const bs=[...$('p3k').querySelect
   const t0=performance.now(),D=1400;const tick=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);
     bs.forEach(b=>b.textContent=(b.dataset.n*e).toFixed(1)+'%');if(p<1)cnt=requestAnimationFrame(tick);};cnt=requestAnimationFrame(tick);}
 
-/* 장면 9개: 파트 1(0–2) · 파트 2(3–5) · 파트 3(6–8) */
-const N=9;let B=-1;
+/* 장면 10개: [파트, 단계] — 파트 1은 ①제목 ②수치 ③2차 문제(회색) ④개선 포인트로 바뀜 */
+const BEATS=[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],N=BEATS.length,S0=[0,4,7];let B=-1;
 const show=(id,on)=>$(id).classList.toggle('show',!!on);
-function go(b){b=Math.max(0,Math.min(N-1,b));if(b===B){if(b>=3&&b<=5)play();return;}
-  const prev=B;B=b;const P=Math.floor(b/3),s=b%3,st=$('st');
-  st.classList.remove('P1','P2','P3');st.classList.add('P'+(P+1));
+function go(b){b=Math.max(0,Math.min(N-1,b));if(b===B){if(BEATS[b][0]===1)play();return;}
+  const prev=B;B=b;const P=BEATS[b][0],s=BEATS[b][1],st=$('st');
+  st.classList.remove('P1','P2','P3');st.classList.add('P'+(P+1));st.classList.toggle('fl',P>0||s>=3);
   segs.forEach((x,i)=>x.classList.toggle('cur',i===P));
   /* 왼쪽 폰 */
   show('asCol',P<2);
@@ -293,19 +306,19 @@ function go(b){b=Math.max(0,Math.min(N-1,b));if(b===B){if(b>=3&&b<=5)play();retu
   if(P===1){setItem(s);play();}
   else{stop();bar(0);its.forEach(x=>x.classList.remove('cur'));
     if(P===2){setItem(2);frame(fnLy[2],1);its.forEach(x=>x.classList.remove('cur'));}
-    else{fnLy.forEach(l=>l.classList.remove('cur'));fnCp.forEach(c=>c.classList.remove('cur'));k=-1;}}
+    else{fnLy.forEach((l,i)=>l.classList.toggle('cur',i===0));if(fnLy[0].v){try{fnLy[0].v.currentTime=0;}catch(e){}}fnCp.forEach(c=>c.classList.remove('cur'));k=-1;}}
   if(P===2)fnCp.forEach(c=>c.classList.remove('cur'));
   /* 파트 3 */
   show('p3meta',P===2);show('p3head',P===2);show('p3k',P===2&&s>=1);show('p3s',P===2&&s>=2);show('p3fn',P===2&&s>=2);
-  const kOn=P===2&&s>=1,kWas=prev>=7;if(kOn&&!kWas)setTimeout(()=>countUp(true),250);else if(!kOn)countUp(false);
+  const kOn=P===2&&s>=1,kWas=prev>=0&&BEATS[prev][0]===2&&BEATS[prev][1]>=1;if(kOn&&!kWas)setTimeout(()=>countUp(true),250);else if(!kOn)countUp(false);
 }
-$('finPh').addEventListener('click',()=>{if(B>=3&&B<=5)play();});
+$('finPh').addEventListener('click',()=>{if(B>=0&&BEATS[B][0]===1)play();});
 addEventListener('keydown',e=>{
   if(['Enter',' ','ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(B+1);}
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(B-1);}
-  else if(/^[1-3]$/.test(e.key))go((+e.key-1)*3);});
+  else if(/^[1-3]$/.test(e.key))go(S0[+e.key-1]);});
 
-/* 시작: ?b=5 → 5번째 장면부터 */
+/* 시작: ?b=5 → 5번째 장면부터(1–10) */
 const B0=Math.max(1,Math.min(N,+(new URLSearchParams(location.search).get('b')||1)))-1;
 requestAnimationFrame(()=>requestAnimationFrame(()=>{show('asCol',1);go(B0);}));
 window.FN={go,next:()=>go(B+1),prev:()=>go(B-1),get b(){return B;}};
