@@ -85,7 +85,8 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 .stat span{display:block;font-size:15px;color:var(--ink2);margin-top:10px;line-height:1.45}
 
 /* 목록(파트 1 개선 포인트 = 파트 2 바뀐 점) */
-.lwrap{position:absolute;left:1080px;top:634px;width:680px;transition:opacity .5s ease}
+.lwrap{position:absolute;left:1080px;top:634px;width:680px;transition:opacity .5s ease,top .7s var(--ease)}
+.P1 .lwrap{top:430px}
 .lhd{position:absolute;left:0;bottom:100%;margin-bottom:14px;height:22px;width:300px;font-size:16px;font-weight:600;color:var(--ink3);transition:opacity .4s ease}
 .lhd span{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .4s ease}
 .lhd .h2{opacity:0}.fl .lhd .h1{opacity:0}.fl .lhd .h2{opacity:1}
@@ -215,7 +216,7 @@ html.still *{transition:none!important;animation:none!important}
 const $=id=>document.getElementById(id);
 const PARTS=['아쉬웠던 점','바꾼 화면','효과'];
 let BEATS=[],S0=[0,4,7];/* 기능마다 build()에서 포인트 수에 맞춰 다시 만듦 */
-function mkBeats(n){BEATS=[[0,0],[0,1],[0,2],[0,3]];for(let j=0;j<n;j++)BEATS.push([1,j]);BEATS.push([2,0],[2,1],[2,2]);S0=[0,4,4+n];N=BEATS.length;}
+function mkBeats(n){BEATS=[[0,0],[0,1]];for(let j=0;j<n;j++)BEATS.push([1,j]);BEATS.push([2,0],[2,1],[2,2]);S0=[0,2,2+n];N=BEATS.length;}
 const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
 addEventListener('resize',fit);fit();
 $('seg').innerHTML=PARTS.map((p,i)=>`<span data-p="${i}"><i>0${i+1}</i>${p}</span>`).join('');
@@ -298,14 +299,14 @@ function go(b){
   if(b>=N){return feat(FI+1,0);}if(b<0){return feat(FI-1,-1);}
   if(b===B){if(BEATS[b][0]===1)play();return;}
   const prev=B;B=b;const P=BEATS[b][0],s=BEATS[b][1],st=$('st');
-  st.classList.remove('P1','P2','P3');st.classList.add('P'+(P+1));st.classList.toggle('fl',P>0||s>=3);
+  st.classList.remove('P1','P2','P3');st.classList.add('P'+(P+1));st.classList.toggle('fl',P>0||s>=1);
   segs.forEach((x,i)=>x.classList.toggle('cur',i===P));
   show('asCol',P<2);
   const li=P===0?0:1;lfLy.forEach((l,i)=>{l.classList.toggle('cur',i===li);l.classList.toggle('hl',i===li&&(P===1||s>=1));});
   lfCp.forEach((c,i)=>c.classList.toggle('cur',i===li&&P<2));
   $('lab2').style.opacity=li===0?1:0;$('lab1').style.opacity=li===1?1:0;
-  show('p1eye',P===0);show('p1head',P===0);show('p1st',P===0&&s>=1);
-  show('lwrap',(P===0&&s>=2)||P===1);
+  show('p1eye',0);show('p1head',0);show('p1st',0);
+  show('lwrap',P<2);
   show('p2eye',P===1);show('p2head',P===1);
   if(P===1){setItem(s);play();}
   else{stop();bar(0);its.forEach(x=>x.classList.remove('cur'));
