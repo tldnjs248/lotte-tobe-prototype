@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>최종 개선안 · 복수 영화관 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--line:#e8e8ed;--navy:#0E1A2B;--g2:#9AA5B4;--g1:#D3D8DE;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;overflow:hidden}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
+
+/* 팀 사이트 장면 표시(왼쪽 위) */
+.pgb{position:fixed;left:24px;top:20px;z-index:50;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 14px;border:1px solid #E1E4E8;border-radius:10px;background:rgba(255,255,255,.88);color:#3B4758;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.pgb b{font-weight:600;color:#8C8C8C;font-variant-numeric:tabular-nums}
+.pgb b:empty{display:none}
+.pgb svg{width:14px;height:14px}
+
+/* 공통 등장 */
+.fx{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform 1s var(--ease);pointer-events:none}
+.fx.show{opacity:1;transform:none;pointer-events:auto}
+
+/* 제목 + 파트 표시 */
+.ttl{position:absolute;left:0;right:0;top:58px;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.seg{position:absolute;left:0;right:0;top:128px;display:flex;justify-content:center;gap:34px;font-size:17px;font-weight:600;color:#b0b0b5}
+.seg span{display:flex;align-items:baseline;gap:8px;transition:color .4s ease;cursor:pointer}
+.seg i{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums}
+.seg span.cur{color:var(--ink)}
+
+/* 폰 */
+.col{position:absolute;transition:opacity .7s ease,transform 1.1s var(--ease)}
+.col.asis{left:250px;top:350px;width:260px}
+.col.fin{left:590px;top:206px;width:330px}
+.lab{position:absolute;left:0;bottom:100%;margin-bottom:16px;height:24px;width:300px;font-size:20px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.lab span{position:absolute;left:0;top:0;transition:opacity .45s ease}
+.fin .lab{color:var(--navy);font-weight:700}
+.ph{position:relative;width:100%;aspect-ratio:1350/2760}
+.asis .ph{filter:drop-shadow(0 14px 24px rgba(0,0,0,.10))}
+.fin .ph{filter:drop-shadow(0 34px 50px rgba(0,0,0,.20));cursor:pointer}
+.sc{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#fff;border-radius:14.5% / 6.67%;isolation:isolate}
+.fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ly{position:absolute;inset:0;opacity:0;transition:opacity .55s ease,transform .9s var(--ease);transform:scale(1.015)}
+.ly.cur{opacity:1;transform:none}
+.ly img,.ly video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ly svg{position:absolute;inset:0;width:100%;height:100%}
+.dim{fill:rgba(15,18,24,.5);opacity:0;transition:opacity .5s ease .2s}
+.box{fill:none;stroke:var(--navy);stroke-width:3;stroke-dasharray:var(--len) var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .9s var(--ease) .4s}
+.ly.hl .dim{opacity:1}.ly.hl .box{stroke-dashoffset:0}
+.ly.big .box{stroke-width:7}
+
+/* 폰 아래 설명 */
+.cap{position:absolute;left:0;top:calc(100% + 26px);width:400px;height:90px}
+.cap>div{position:absolute;left:0;top:0;width:100%;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .7s var(--ease)}
+.cap>div.cur{opacity:1;transform:none;transition-delay:.15s}
+.cap h3{font-size:22px;font-weight:700;color:var(--ink);white-space:nowrap}
+.cap p{font-size:17px;color:var(--ink2);margin-top:7px;line-height:1.5}
+.asis .cap{width:330px}
+.asis .cap h3{color:#3B4758}
+
+/* 최종: 장면 묶음 + 누르는 자리 */
+.seq img{opacity:0;transition:opacity .5s ease,transform .8s var(--ease)}
+.seq img.on{opacity:1}
+.seq img.up{transform:translateY(3%)}
+.seq img.up.on{transform:none}
+.tap{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:rgba(14,26,43,.22);border:2px solid rgba(14,26,43,.65);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none}
+.tap.go{animation:tap .9s var(--ease) forwards}
+@keyframes tap{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+
+/* 오른쪽 글(파트 1 · 2) */
+.pn{position:absolute;left:1060px;width:680px}
+.eye{font-size:19px;font-weight:600;color:var(--ink3)}
+.head{font-size:48px;font-weight:700;line-height:1.26;letter-spacing:-.035em;margin-top:14px}
+.p1{top:232px}
+.p2{top:365px}
+.stats{display:flex;gap:56px;margin-top:40px}
+.stat b{display:block;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat b small{font-size:24px;font-weight:700;margin-left:2px}
+.stat span{display:block;font-size:16px;color:var(--ink2);margin-top:10px;line-height:1.45}
+
+/* 목록(파트 1 개선 포인트 = 파트 2 바뀐 점) */
+.lwrap{position:absolute;left:1060px;top:600px;width:680px}
+.lhd{position:absolute;left:0;bottom:100%;margin-bottom:14px;font-size:17px;font-weight:600;color:var(--ink3);transition:opacity .4s ease}
+.it{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:22px 0 0;height:80px;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;position:relative}
+.it:last-child{border-bottom:1px solid var(--line);height:81px}
+.it .t{display:flex;align-items:baseline;gap:16px;font-size:26px;font-weight:700;color:#b0b0b5;transition:color .4s ease}
+.it .t i{font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;width:22px}
+.it .nt{position:absolute;right:0;top:29px;font-size:16px;font-weight:500;color:var(--ink3);transition:opacity .4s ease}
+.it .bar{position:absolute;left:38px;right:0;bottom:-1px;height:2px;overflow:hidden}
+.it .bar span{display:block;height:100%;width:0;background:var(--ink)}
+.it:hover .t{color:#6e6e73}
+.it.cur .t{color:var(--ink)}
+.it:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:4px}
+.P1 .it .t{color:var(--ink)}
+.P2 .it .nt,.P2 .lhd{opacity:0}
+
+/* 파트 3 */
+.p3{position:absolute;left:880px;top:222px;width:840px}
+.meta{font-size:18px;font-weight:500;color:var(--ink3)}
+.big{font-size:52px;font-weight:700;line-height:1.24;letter-spacing:-.035em;margin-top:14px}
+.card{background:#f5f5f7;border-radius:24px}
+.kc{margin-top:40px;padding:30px 36px 32px}
+.kc .kl{font-size:19px;font-weight:600;color:var(--ink2)}
+.row{display:grid;grid-template-columns:118px 1fr 150px;align-items:center;gap:18px;margin-top:22px}
+.row .rl{font-size:17px;font-weight:600;color:var(--ink2)}
+.row .tr{height:16px;border-radius:8px;background:#e6e8ec;overflow:hidden}
+.row .tr i{display:block;height:100%;width:0;border-radius:8px;transition:width 1.4s var(--ease)}
+.row .rv{text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.row .rv b{font-size:34px;font-weight:700;letter-spacing:-.03em}
+.row .rv small{display:block;font-size:14px;color:var(--ink3);margin-top:6px}
+.row.r2 .tr i{background:var(--g2)}
+.row.r2 .rv b{color:#5d6b7d}
+.row.r3 .rl{color:var(--navy)}
+.row.r3 .tr i{background:var(--navy)}
+.row.r3 .rv b{font-size:46px;color:var(--navy)}
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.sm .card{padding:24px 30px 26px}
+.sm .kl{font-size:17px;font-weight:600;color:var(--ink2)}
+.sm .vv{display:flex;align-items:baseline;gap:12px;margin-top:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sm .vv s{text-decoration:none;font-size:28px;font-weight:600;color:var(--ink3)}
+.sm .vv em{font-style:normal;font-size:16px;color:var(--ink3)}
+.sm .vv b{font-size:42px;font-weight:700;color:var(--navy);letter-spacing:-.03em}
+.sm .vv b small{font-size:20px;margin-left:2px}
+.sm .sb{font-size:15px;color:var(--ink3);margin-top:8px}
+.fn{font-size:14px;color:var(--ink3);margin-top:18px;line-height:1.5}
+
+/* 파트 3: 기존 앱 폰은 빠지고 최종 폰이 왼쪽으로 */
+.P1 .col.fin{opacity:0;transform:translateY(60px)}
+.P3 .col.asis{opacity:0;transform:translateX(-80px)}
+.P3 .col.fin{transform:translateX(-170px)}
+.P3 .lwrap{opacity:0;pointer-events:none}
+.lwrap{transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="pgb" aria-hidden="true"><b id="pgNo"></b><span id="pgName"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+<main class="stage" id="st" aria-label="최종 개선안 · 복수 영화관 비교">
+  <h1 class="ttl" id="ttl"></h1>
+  <nav class="seg" id="seg" aria-label="파트"></nav>
+
+  <section class="col asis fx" id="asCol" aria-label="비교 화면">
+    <p class="lab"><span id="lab2"></span><span id="lab1"></span></p>
+    <div class="ph"><div class="sc" id="asSc"></div><img class="fr" src="tp/frame.webp" alt=""></div>
+    <div class="cap" id="asCap"></div>
+  </section>
+
+  <section class="col fin" id="fnCol" aria-label="최종 개선안">
+    <p class="lab"><span>최종 개선안</span></p>
+    <div class="ph" id="finPh" title="누르면 다시 재생"><div class="sc" id="fnSc"></div><img class="fr" src="tp/frame.webp" alt=""></div>
+    <div class="cap" id="fnCap"></div>
+  </section>
+
+  <!-- 파트 1: 2차 사용성 테스트에서 아쉬웠던 점 -->
+  <section class="pn p1" aria-label="아쉬웠던 점">
+    <p class="eye fx" id="p1eye"></p>
+    <h2 class="head fx" id="p1head"></h2>
+    <div class="stats fx" id="p1st"></div>
+  </section>
+
+  <!-- 파트 2: 바꾼 화면 -->
+  <section class="pn p2" aria-label="바꾼 화면">
+    <p class="eye fx" id="p2eye"></p>
+    <h2 class="head fx" id="p2head"></h2>
+  </section>
+
+  <div class="lwrap fx" id="lwrap"><p class="lhd" id="lhd"></p><div id="list" role="tablist"></div></div>
+
+  <!-- 파트 3: 효과 -->
+  <section class="p3" aria-label="효과">
+    <p class="meta fx" id="p3meta"></p>
+    <h2 class="big fx" id="p3head"></h2>
+    <div class="card kc fx" id="p3k"></div>
+    <div class="sm fx" id="p3s"></div>
+    <p class="fn fx" id="p3fn"></p>
+  </section>
+</main>
+
+<script>
+/* ── 글 · 숫자는 여기서만 고치면 됨 ── */
+const C={
+  pgNo:'',                                   // 팀 사이트 장면 번호(예: '18')
+  pgName:'최종 개선안 · 복수 영화관 비교',
+  title:'여러 영화관의 회차를 한 화면에서 비교',
+  parts:['아쉬웠던 점','바꾼 화면','효과'],
+  p1:{eye:'2차 사용성 테스트에서 아쉬웠던 점',
+      head:'두 영화관을 나란히 본 사람,<br>20명 중 3명',
+      stats:[['3','명','미션 4에서 나란히 보기 사용<br>20명 중'],['40','%','기능을 알아차린 사람<br>20명 중 8명'],['3.59','','기능 필요도<br>5점 만점']],
+      listHead:'개선 포인트'},
+  p2:{eye:'바꾼 점 3가지',head:'영화관이 하나여도,<br>바로 비교할 수 있게'},
+  p3:{meta:'2차 개선안 20명 · 최종 개선안 19명 · 사후 설문과 미션 4 기록',
+      head:'두 영화관 비교 기능,<br>알아차린 사람 40%에서 68%로',
+      key:{label:'‘두 영화관의 상영 회차를 나란히 보기’를 알아차린 사람',
+           rows:[['2차 개선안',40.0,'20명 중 8명','r2'],['최종 개선안',68.4,'19명 중 13명','r3']]},
+      small:[{l:'미션 4 잘못 누른 횟수 · 평균',a:'2.3',b:'0.8',u:'회',s:'기존 앱 → 최종 개선안'},
+             {l:'나란히 보기 필요도 · 5점',a:'3.59',b:'3.95',u:'',s:'2차 개선안 → 최종 개선안'}],
+      foot:'최종 미션 4 안내문에 ‘영화관 비교 기능을 사용해’가 들어가, 기능 사용 수(18명 중 10명)는 비교에서 뺌'},
+  /* 왼쪽 폰: 파트 1은 2차 개선안, 파트 2는 기존 앱 */
+  left:[{lab:'2차 개선안',img:'di/tb/h3_cmp.webp',W:860,H:1864,b:[[646,456,180,50],[32,901,532,763]],big:1,h:'‘나란히 보기’로 두 열 비교',p:'영화관을 두 곳 골라야<br>버튼이 보임'},
+        {lab:'기존 앱',img:'tp/s2.jpg',W:390,H:845,b:[[14,160,123,48],[18,455,59,25]],h:'영화관 칸을 열어야 바뀜',p:'영화관을 하나씩 바꿔 가며<br>시간표를 기억해서 비교'}],
+  /* 개선 포인트 = 바뀐 점. nt는 파트 1에서만 보이는 2차 때 문제 */
+  items:[
+    {t:'‘영화관 비교하기’로 이름 변경',nt:'2차 · 이름만으론 무엇인지 모름',
+     fin:{v:'fn/v2.mp4',poster:'fn/v2p.webp',h:'‘영화관 비교하기’ 버튼',p:'버튼 이름으로 할 일을 알리고<br>누르면 회차를 영화관별 열로 나눔'}},
+    {t:'영화관이 하나여도 보이는 버튼',nt:'2차 · 두 곳을 골라야 보임',
+     fin:{seq:['fn/c41_a.webp','fn/c41_b.webp'],steps:[[1300,'tap',84,26.6],[1850,'show',1]],dur:3600,h:'영화관이 하나여도 보이는 버튼',p:'누르면 빈 칸에 넣을 영화관을<br>바로 고름'}},
+    {t:'고르면 바로 나란히 비교',nt:'2차 · 한 번 더 눌러야 나란히',
+     fin:{seq:['fn/c41_b.webp','fn/c41_c.webp'],steps:[[1400,'show',1]],dur:3200,h:'최대 3곳 회차를 한 화면에',p:'고르는 즉시 같은 날짜 · 필터로<br>시작 시간과 남은 좌석을 나란히'}}
+  ]
+};
+
+const $=id=>document.getElementById(id);
+$('pgNo').textContent=C.pgNo;$('pgName').textContent=C.pgName;$('ttl').textContent=C.title;
+$('seg').innerHTML=C.parts.map((p,i)=>`<span data-p="${i}"><i>0${i+1}</i>${p}</span>`).join('');
+const segs=[...$('seg').children];segs.forEach((s,i)=>s.addEventListener('click',()=>go(i*3)));
+$('p1eye').textContent=C.p1.eye;$('p1head').innerHTML=C.p1.head;$('lhd').textContent=C.p1.listHead;
+$('p1st').innerHTML=C.p1.stats.map(s=>`<div class="stat"><b>${s[0]}<small>${s[1]}</small></b><span>${s[2]}</span></div>`).join('');
+$('p2eye').textContent=C.p2.eye;$('p2head').innerHTML=C.p2.head;
+$('p3meta').textContent=C.p3.meta;$('p3head').innerHTML=C.p3.head;
+$('p3k').innerHTML=`<p class="kl">${C.p3.key.label}</p>`+C.p3.key.rows.map(r=>`<div class="row ${r[3]}"><span class="rl">${r[0]}</span><span class="tr"><i data-w="${r[1]}"></i></span><span class="rv"><b data-n="${r[1]}">0.0%</b><small>${r[2]}</small></span></div>`).join('');
+$('p3s').innerHTML=C.p3.small.map(s=>`<div class="card"><p class="kl">${s.l}</p><p class="vv"><s>${s.a}</s><em>→</em><b>${s.b}<small>${s.u}</small></b></p><p class="sb">${s.s}</p></div>`).join('');
+$('p3fn').textContent=C.p3.foot;
+
+const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+addEventListener('resize',fit);fit();
+
+/* 왼쪽 폰 층 */
+let uid=0;
+const lfLy=C.left.map(a=>{const id='m'+(++uid),W=a.W,H=a.H,rx=W>400?16:8;
+  const rc=(r,ex)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${rx}"${ex}/>`;
+  const el=document.createElement('div');el.className='ly'+(a.big?' big':'');
+  el.innerHTML=`<img src="${a.img}" alt="${a.h}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="${id}"><rect width="${W}" height="${H}" fill="#fff"/>${a.b.map(r=>rc(r,' fill="#000"')).join('')}</mask></defs><rect class="dim" width="${W}" height="${H}" mask="url(#${id})"/>${a.b.map(r=>rc(r,` class="box" style="--len:${2*(r[2]+r[3])+20}"`)).join('')}</svg>`;
+  $('asSc').appendChild(el);return el;});
+const lfCp=C.left.map(a=>{const d=document.createElement('div');d.innerHTML=`<h3>${a.h}</h3><p>${a.p}</p>`;$('asCap').appendChild(d);return d;});
+$('lab2').textContent=C.left[0].lab;$('lab1').textContent=C.left[1].lab;
+
+/* 목록 */
+$('list').innerHTML=C.items.map((x,i)=>`<button class="it" role="tab" data-i="${i}"><span class="t"><i>0${i+1}</i>${x.t}</span><span class="nt">${x.nt}</span><span class="bar"><span></span></span></button>`).join('');
+const its=[...document.querySelectorAll('.it')];
+its.forEach(b=>b.addEventListener('click',()=>go(3+(+b.dataset.i))));
+
+/* 최종 층 */
+const fnCp=C.items.map(x=>{const d=document.createElement('div');d.innerHTML=`<h3>${x.fin.h}</h3><p>${x.fin.p}</p>`;$('fnCap').appendChild(d);return d;});
+const fnLy=C.items.map(x=>{const f=x.fin,el=document.createElement('div');el.className='ly';
+  if(f.v){const v=document.createElement('video');v.src=f.v;v.poster=f.poster;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';el.appendChild(v);el.v=v;}
+  else{el.classList.add('seq');el.innerHTML=f.seq.map((s,i)=>`<img class="${i?'up':''}" src="${s}" alt="">`).join('')+'<span class="tap"></span>';el.imgs=[...el.querySelectorAll('img')];}
+  $('fnSc').appendChild(el);return el;});
+
+/* 재생 */
+let k=-1,raf=0,tms=[];
+function stop(){cancelAnimationFrame(raf);tms.forEach(clearTimeout);tms=[];fnLy.forEach(l=>{if(l.v)l.v.pause();});}
+function bar(p){its.forEach((b,i)=>{const s=b.querySelector('.bar span');s.style.width=i===k?(Math.min(1,p)*100)+'%':'0';});}
+function frame(L,n){L.imgs.forEach((im,i)=>im.classList.toggle('on',i===n));}
+function play(){stop();const L=fnLy[k],f=C.items[k].fin;bar(0);
+  if(L.v){const v=L.v;try{v.currentTime=0;}catch(e){}
+    tms.push(setTimeout(()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});},500));
+    const tick=()=>{if(v.duration)bar(v.currentTime/v.duration);if(!v.ended)raf=requestAnimationFrame(tick);else bar(1);};raf=requestAnimationFrame(tick);}
+  else{const t0=performance.now()+400,tap=L.querySelector('.tap');frame(L,0);tap.classList.remove('go');
+    f.steps.forEach(s=>tms.push(setTimeout(()=>{
+      if(s[1]==='tap'){tap.style.left=s[2]+'%';tap.style.top=s[3]+'%';void tap.offsetWidth;tap.classList.add('go');}
+      else frame(L,s[2]);},400+s[0])));
+    const tick=()=>{const p=(performance.now()-t0)/f.dur;bar(Math.max(0,p));if(p<1)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}}
+function setItem(n){k=n;its.forEach((b,i)=>{b.classList.toggle('cur',i===k);b.setAttribute('aria-selected',i===k);});
+  fnCp.forEach((l,i)=>l.classList.toggle('cur',i===k));fnLy.forEach((l,i)=>l.classList.toggle('cur',i===k));}
+
+/* 파트 3 숫자 */
+let cnt=0;
+function countUp(on){cancelAnimationFrame(cnt);const bs=[...$('p3k').querySelectorAll('[data-n]')],ws=[...$('p3k').querySelectorAll('[data-w]')];
+  ws.forEach(w=>w.style.width=on?w.dataset.w+'%':'0');
+  if(!on){bs.forEach(b=>b.textContent='0.0%');return;}
+  const t0=performance.now(),D=1400;const tick=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);
+    bs.forEach(b=>b.textContent=(b.dataset.n*e).toFixed(1)+'%');if(p<1)cnt=requestAnimationFrame(tick);};cnt=requestAnimationFrame(tick);}
+
+/* 장면 9개: 파트 1(0–2) · 파트 2(3–5) · 파트 3(6–8) */
+const N=9;let B=-1;
+const show=(id,on)=>$(id).classList.toggle('show',!!on);
+function go(b){b=Math.max(0,Math.min(N-1,b));if(b===B){if(b>=3&&b<=5)play();return;}
+  const prev=B;B=b;const P=Math.floor(b/3),s=b%3,st=$('st');
+  st.classList.remove('P1','P2','P3');st.classList.add('P'+(P+1));
+  segs.forEach((x,i)=>x.classList.toggle('cur',i===P));
+  /* 왼쪽 폰 */
+  show('asCol',P<2);
+  const li=P===0?0:1;lfLy.forEach((l,i)=>{l.classList.toggle('cur',i===li);l.classList.toggle('hl',i===li&&(P===1||s>=1));});
+  lfCp.forEach((c,i)=>c.classList.toggle('cur',i===li&&P<2));
+  $('lab2').style.opacity=li===0?1:0;$('lab1').style.opacity=li===1?1:0;
+  /* 파트 1 */
+  show('p1eye',P===0);show('p1head',P===0);show('p1st',P===0&&s>=1);
+  /* 목록 */
+  show('lwrap',(P===0&&s>=2)||P===1);
+  /* 파트 2 */
+  show('p2eye',P===1);show('p2head',P===1);
+  if(P===1){setItem(s);play();}
+  else{stop();bar(0);its.forEach(x=>x.classList.remove('cur'));
+    if(P===2){setItem(2);frame(fnLy[2],1);its.forEach(x=>x.classList.remove('cur'));}
+    else{fnLy.forEach(l=>l.classList.remove('cur'));fnCp.forEach(c=>c.classList.remove('cur'));k=-1;}}
+  if(P===2)fnCp.forEach(c=>c.classList.remove('cur'));
+  /* 파트 3 */
+  show('p3meta',P===2);show('p3head',P===2);show('p3k',P===2&&s>=1);show('p3s',P===2&&s>=2);show('p3fn',P===2&&s>=2);
+  const kOn=P===2&&s>=1,kWas=prev>=7;if(kOn&&!kWas)setTimeout(()=>countUp(true),250);else if(!kOn)countUp(false);
+}
+$('finPh').addEventListener('click',()=>{if(B>=3&&B<=5)play();});
+addEventListener('keydown',e=>{
+  if(['Enter',' ','ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(B+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(B-1);}
+  else if(/^[1-3]$/.test(e.key))go((+e.key-1)*3);});
+
+/* 시작: ?b=5 → 5번째 장면부터 */
+const B0=Math.max(1,Math.min(N,+(new URLSearchParams(location.search).get('b')||1)))-1;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{show('asCol',1);go(B0);}));
+window.FN={go,next:()=>go(B+1),prev:()=>go(B-1),get b(){return B;}};
+</script>
+</body>
+</html>
