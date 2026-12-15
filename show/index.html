@@ -13,24 +13,29 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 /* 1920×1080 무대를 창 크기에 맞춤 */
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
 
+/* 팀 사이트 장면 표시(왼쪽 위) */
+.pgb{position:fixed;left:24px;top:20px;z-index:50;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 14px;border:1px solid #E1E4E8;border-radius:10px;background:rgba(255,255,255,.88);color:#3B4758;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.pgb b{font-weight:600;color:#8C8C8C;font-variant-numeric:tabular-nums}
+.pgb b:empty{display:none}
+.pgb svg{width:14px;height:14px}
+
 /* 등장 */
 .in{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform 1.1s var(--ease)}
 .on .in{opacity:1;transform:none}
-.on .d1{transition-delay:.08s}.on .d2{transition-delay:.22s}.on .d3{transition-delay:.38s}.on .d4{transition-delay:.52s}
+.on .d1{transition-delay:.05s}.on .d2{transition-delay:.2s}.on .d3{transition-delay:.34s}.on .d4{transition-delay:.5s}
 
 /* 제목 */
-.ttl{position:absolute;left:0;right:0;top:72px;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.03em}
+.ttl{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
 
-/* 폰 */
+/* 폰 두 대: 바닥(y 881)을 한 줄에 맞춤 */
 .col{position:absolute}
-.col.asis{left:238px;top:300px;width:282px}
-.col.fin{left:606px;top:178px;width:390px}
-.lab{font-size:20px;font-weight:600;color:var(--ink3);margin-bottom:16px}
+.col.asis{left:250px;top:350px;width:260px}   /* 260 × 2.044 = 531 → 881 */
+.col.fin{left:590px;top:206px;width:330px}    /* 330 × 2.044 = 675 → 881 */
+.lab{position:absolute;left:0;bottom:100%;margin-bottom:16px;font-size:20px;font-weight:600;color:var(--ink3);white-space:nowrap}
 .fin .lab{color:var(--blue);font-weight:700}
 .ph{position:relative;width:100%;aspect-ratio:1350/2760}
 .asis .ph{filter:drop-shadow(0 14px 24px rgba(0,0,0,.10))}
-.fin .ph{filter:drop-shadow(0 34px 50px rgba(0,0,0,.20));cursor:pointer;transition:transform .6s var(--ease)}
-.fin .ph:hover{transform:translateY(-6px)}
+.fin .ph{filter:drop-shadow(0 34px 50px rgba(0,0,0,.20));cursor:pointer}
 .sc{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#fff;border-radius:14.5% / 6.67%;isolation:isolate}
 .fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ly{position:absolute;inset:0;opacity:0;transition:opacity .55s ease,transform .9s var(--ease);transform:scale(1.015)}
@@ -41,13 +46,14 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 .box{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:var(--len) var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .9s var(--ease) .45s}
 .ly.cur .dim{opacity:1}.ly.cur .box{stroke-dashoffset:0}
 
-/* 기존 앱 설명 */
-.cap{margin-top:22px;min-height:70px;position:relative}
-.cap>div{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .7s var(--ease)}
+/* 폰 아래 설명(문제 ↔ 바뀐 점) */
+.cap{position:absolute;left:0;top:calc(100% + 26px);width:400px;height:90px}
+.cap>div{position:absolute;left:0;top:0;width:100%;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .7s var(--ease)}
 .cap>div.cur{opacity:1;transform:none;transition-delay:.15s}
-.cap h3{font-size:22px;font-weight:700;color:var(--ink)}
-.cap p{font-size:17px;color:var(--ink2);margin-top:6px;line-height:1.45}
-.hint{margin-top:20px;font-size:15px;color:var(--ink3);text-align:center}
+.cap h3{font-size:22px;font-weight:700;color:var(--ink);white-space:nowrap}
+.cap p{font-size:17px;color:var(--ink2);margin-top:7px;line-height:1.5}
+.asis .cap{width:330px}
+.asis .cap h3{color:#3B4758}
 
 /* AI 장면: 누르는 자리 */
 .tap{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;background:rgba(47,107,255,.28);border:2px solid rgba(47,107,255,.7);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none}
@@ -59,28 +65,25 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 .seq.k1 .s1{opacity:1}
 .seq.k2 .s1{opacity:0}.seq.k2 .s2{opacity:1;transform:none}
 
-/* 오른쪽 */
-.pan{position:absolute;left:1120px;top:300px;width:640px}
-.eye{font-size:20px;font-weight:600;color:var(--ink3)}
-.head{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.035em;margin-top:14px}
-.list{margin-top:54px;border-bottom:1px solid var(--line)}
-.it{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:26px 0 24px;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit}
-.it .t{display:flex;align-items:baseline;gap:16px;font-size:27px;font-weight:700;color:var(--ink3);transition:color .4s ease}
-.it .t i{font-style:normal;font-size:16px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;width:22px}
-.it .b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
-.it .b>div{overflow:hidden}
-.it p{font-size:19px;line-height:1.55;color:var(--ink2);padding:12px 0 0 38px;opacity:0;transition:opacity .4s ease}
-.it .bar{margin:18px 0 0 38px;height:2px;background:var(--line);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .4s ease}
+/* 오른쪽: 제목 + 기능 셋(폰 가운데 높이에 맞춤) */
+.pan{position:absolute;left:1060px;top:318px;width:660px}
+.eye{font-size:19px;font-weight:600;color:var(--ink3)}
+.head{font-size:48px;font-weight:700;line-height:1.26;letter-spacing:-.035em;margin-top:14px}
+.list{margin-top:50px}
+.it{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:22px 0 0;height:80px;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;position:relative}
+.it:last-child{border-bottom:1px solid var(--line);height:81px}
+.it .t{display:flex;align-items:baseline;gap:16px;font-size:26px;font-weight:700;color:#b0b0b5;transition:color .4s ease}
+.it .t i{font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;width:22px}
+.it .bar{position:absolute;left:38px;right:0;bottom:-1px;height:2px;background:transparent;overflow:hidden}
 .it .bar span{display:block;height:100%;width:0;background:var(--ink)}
-.it:hover .t{color:#515154}
-.it.cur .t,.it.cur .t i{color:var(--ink)}
-.it.cur .b{grid-template-rows:1fr}
-.it.cur p,.it.cur .bar{opacity:1;transition-delay:.15s}
+.it:hover .t{color:#6e6e73}
+.it.cur .t{color:var(--ink)}
 .it:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
 </style>
 </head>
 <body>
+<div class="pgb" aria-hidden="true"><b id="pgNo"></b><span id="pgName"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
 <main class="stage" id="st" aria-label="최종 개선안 화면">
   <h1 class="ttl in d1" id="ttl"></h1>
 
@@ -93,7 +96,7 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
   <section class="col fin in d3" aria-label="최종 개선안">
     <p class="lab">최종 개선안</p>
     <div class="ph" id="finPh" title="누르면 다시 재생"><div class="sc" id="fnSc"></div><img class="fr" src="tp/frame.webp" alt=""></div>
-    <p class="hint">화면을 누르면 다시 재생</p>
+    <div class="cap" id="fnCap"></div>
   </section>
 
   <section class="pan in d4" aria-label="바뀐 점">
@@ -106,24 +109,27 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Ne
 <script>
 /* ── 글은 여기서만 고치면 됨 ── */
 const COPY={
+  pgNo:'',                      // 팀 사이트에 넣을 때 장면 번호(예: '17')
+  pgName:'최종 개선안 제안',
   title:'최종 개선안을 반영해 새롭게 제안하는 롯데시네마 앱',
   eye:'바뀐 점 3가지',
   head:'영화부터 상황까지,<br>편한 탐색이 가능한 롯데시네마'
 };
 /* 기존 앱 그림은 390×845 기준 상자, 최종은 영상(v) 또는 장면 묶음(seq) */
 const ITEMS=[
-  {t:'홈 화면 검색창',d:'들어오자마자 맨 위 검색창에서<br>영화 · 영화관 · 지역 · 이벤트를 한 번에 검색',
+  {t:'홈 화면 검색창',
    as:{img:'tp/s1.jpg',b:[[279,60,92,30]],h:'검색 아이콘 없음',p:'영화 목록을 넘기며 찾음'},
-   fin:{v:'fn/v1.mp4',poster:'fn/v1p.webp'}},
-  {t:'바로 예매로 이어지게',d:'홈에서 본 추천 이유에서<br>추천한 관으로 바로 예매',
+   fin:{v:'fn/v1.mp4',poster:'fn/v1p.webp',h:'홈 맨 위 검색창',p:'들어오자마자 영화 · 영화관 · 지역 · 이벤트를<br>한 번에 검색'}},
+  {t:'바로 예매로 이어지게',
    as:{img:'tp/s3m.jpg',b:[[306,224,54,62]],h:'특별관 설명은 메뉴 안에만',p:'설명과 예매가 따로 떨어져 있음'},
-   fin:{v:'fn/v6.mp4',poster:'fn/v6p.webp'}},
-  {t:'상황별 AI 추천',d:'"토요일 저녁 친구 생일, 잠실에서 특별하게"처럼<br>상황을 말하면 영화 · 관 · 회차를 골라 추천',
-   as:{img:'tp/s2.jpg',b:[[14,160,123,48],[18,455,59,25]],h:'영화관 · 날짜 · 영화를 하나씩 고름',p:'원하는 지역의 지점명을 알아야 예매가 가능'},
-   fin:{seq:['fn/s_ai0.webp','fn/s_ai1.webp','fn/s_ai2.webp'],tap:[35,30.2],dur:6200}}
+   fin:{v:'fn/v6.mp4',poster:'fn/v6p.webp',h:'추천에서 바로 예매',p:'홈에서 추천 이유를 보고<br>추천한 관으로 바로 예매'}},
+  {t:'상황별 AI 추천',
+   as:{img:'tp/s2.jpg',b:[[14,160,123,48],[18,455,59,25]],h:'조건을 하나씩 직접 고름',p:'원하는 지역의 지점명을 알아야<br>예매가 가능'},
+   fin:{seq:['fn/s_ai0.webp','fn/s_ai1.webp','fn/s_ai2.webp'],tap:[35,30.2],dur:6200,h:'상황으로 찾는 AI 추천',p:'"토요일 저녁 친구 생일, 잠실에서 특별하게"<br>한 문장으로 영화 · 관 · 회차를 추천'}}
 ];
 
 const $=id=>document.getElementById(id);
+$('pgNo').textContent=COPY.pgNo;$('pgName').textContent=COPY.pgName;
 $('ttl').textContent=COPY.title;$('eye').textContent=COPY.eye;$('head').innerHTML=COPY.head;
 
 /* 무대 맞춤 */
@@ -131,18 +137,21 @@ const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWid
 addEventListener('resize',fit);fit();
 
 /* 목록 */
-$('list').innerHTML=ITEMS.map((x,i)=>`<button class="it" role="tab" data-i="${i}"><span class="t"><i>0${i+1}</i>${x.t}</span><span class="b"><div><p>${x.d}</p><div class="bar"><span></span></div></div></span></button>`).join('');
+$('list').innerHTML=ITEMS.map((x,i)=>`<button class="it" role="tab" data-i="${i}"><span class="t"><i>0${i+1}</i>${x.t}</span><span class="bar"><span></span></span></button>`).join('');
 const its=[...document.querySelectorAll('.it')];
 its.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.i)));
 
-/* 기존 앱 층 · 설명 */
+/* 설명 */
+const capEls=(box,key)=>ITEMS.map(x=>{const d=document.createElement('div');d.innerHTML=`<h3>${x[key].h}</h3><p>${x[key].p}</p>`;$(box).appendChild(d);return d;});
+const asCp=capEls('asCap','as'),fnCp=capEls('fnCap','fin');
+
+/* 기존 앱 층 */
 let uid=0;
 const asLy=ITEMS.map(x=>{const a=x.as,id='m'+(++uid),W=390,H=845;
   const rc=(r,ex)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="8"${ex}/>`;
   const el=document.createElement('div');el.className='ly';
   el.innerHTML=`<img src="${a.img}" alt="${a.h}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="${id}"><rect width="${W}" height="${H}" fill="#fff"/>${a.b.map(r=>rc(r,' fill="#000"')).join('')}</mask></defs><rect class="dim" width="${W}" height="${H}" mask="url(#${id})"/>${a.b.map(r=>rc(r,` class="box" style="--len:${2*(r[2]+r[3])+10}"`)).join('')}</svg>`;
   $('asSc').appendChild(el);return el;});
-const asCp=ITEMS.map(x=>{const d=document.createElement('div');d.innerHTML=`<h3>${x.as.h}</h3><p>${x.as.p}</p>`;$('asCap').appendChild(d);return d;});
 
 /* 최종 층: 첫 화면(홈) + 기능별 */
 const home=document.createElement('div');home.className='ly cur';home.innerHTML='<img src="fn/s_home.webp" alt="최종 개선안 홈">';$('fnSc').appendChild(home);
@@ -167,7 +176,7 @@ function play(){stop();const L=fnLy[k],f=ITEMS[k].fin;bar(0);
 
 function set(n){if(n<0||n>=ITEMS.length)return;if(n===k){play();return;}
   k=n;its.forEach((b,i)=>{b.classList.toggle('cur',i===k);b.setAttribute('aria-selected',i===k);const s=b.querySelector('.bar span');if(i!==k&&s)s.style.width='0';});
-  asLy.forEach((l,i)=>l.classList.toggle('cur',i===k));asCp.forEach((c,i)=>c.classList.toggle('cur',i===k));
+  [asLy,asCp,fnCp].forEach(g=>g.forEach((l,i)=>l.classList.toggle('cur',i===k)));
   home.classList.remove('cur');fnLy.forEach((l,i)=>l.classList.toggle('cur',i===k));play();}
 
 $('finPh').addEventListener('click',()=>{if(k>=0)play();});
@@ -176,7 +185,7 @@ addEventListener('keydown',e=>{
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();set(Math.max(0,k-1));}
   else if(/^[1-9]$/.test(e.key))set(+e.key-1);});
 
-/* 첫 그림: 기존 앱은 1번 화면을 흐리게 깔아 둠 → 등장 → 첫 기능 */
+/* 첫 그림: 기존 앱 1번 화면을 깔아 둠 → 등장 → 첫 기능 */
 asLy[0].classList.add('pre');
 requestAnimationFrame(()=>requestAnimationFrame(()=>$('st').classList.add('on')));
 const K0=Math.max(0,Math.min(ITEMS.length-1,+(new URLSearchParams(location.search).get('k')||1)-1));   // ?k=2 → 2번부터
